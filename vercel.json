@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/(stack|experience|projects|contact)", "destination": "/index.html" }
+    { "source": "/(stack|experience|projects|contact)", "destination": "/" }
   ],
   "redirects": [
     { "source": "/home", "destination": "/", "permanent": true }
