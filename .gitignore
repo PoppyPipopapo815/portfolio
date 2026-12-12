@@ -1,0 +1,20 @@
+# Secrets and local settings: never pushed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vercel/
+
+# Tool and editor files
+node_modules/
+.claude/
+.impeccable/
+.vscode/
+.idea/
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About me | Mochiii</title>
+  <meta name="description" content="Portfolio of Mochiii, an IT student specializing in digital design. Websites, video editing, and PC assembly and repair.">
+  <meta name="theme-color" content="#bfe1ff">
+
+  <!-- Build animation plays only when motion is allowed. Add ?static to the URL to open pages already built. -->
+  <script>
+    if (!/[?&]static\b/.test(location.search)) {
+      document.documentElement.classList.add('has-title');
+      setTimeout(function () { if (!window.__buildReady) document.documentElement.classList.remove('has-title'); }, 3000);
+    }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]static\b/.test(location.search)) {
+      document.documentElement.classList.add('js-build');
+      setTimeout(function () {
+        if (!window.__buildReady) document.documentElement.classList.remove('js-build', 'has-title');
+      }, 3000);
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bowlby+One+SC&family=Lilita+One&family=Abril+Fatface&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Smooth scrolling: Lenis by darkroom.engineering (MIT) -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
+  <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+
+  <style>
+    /* ---------- Tokens ----------
+       The page is a dark inked scene. Text tokens (--ink, --dusk, --berry) are light on the
+       scene and flip to dark inside light panels (.surface, .note, .tech-card). */
+    :root {
+      --bg: #bfe1ff;
+      --line: #0b0812;          /* ink outlines and hard shadows */
+      --hot: #ff4f9a;           /* hot pink */
+      --baby: #7cc8ff;          /* baby blue */
+      --ink: #15111f;
+      --dusk: #36304d;
+      --berry: #b0145a;
+      --bubblegum: #ff6fae;
+      --pink: #ffc2dc;
+      --lilac: #d9ccff;
+      --sky: #a9dcff;
+      --periwinkle: #7aa2ff;
+      --wire: #6c8cff;
+      --font-display: "Anton", "Impact", sans-serif;
+      --font-cut: "Bowlby One SC", "Anton", sans-serif;
+      --font-menu: "Lilita One", "Arial Rounded MT Bold", sans-serif;
+      --font-body: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+      --font-hand: var(--font-menu);
+      --snap: cubic-bezier(.22, 1, .36, 1);
+      --pop: cubic-bezier(.34, 1.9, .5, 1);
+    }
+    .surface, .note, .tech-card, #hud, #menu-btn {
+      --ink: #15111f;
+      --dusk: #4d4766;
+      --berry: #b0145a;
+      color: var(--ink);
+    }
+
+    /* The phone dropdown is a white panel, so its links use dark text */
+    @media (max-width: 767.98px) {
+      #nav-list { --ink: #15111f; --berry: #c2185b; color: var(--ink); }
+    }
+
+    html {
+      overflow-x: clip;
+      color-scheme: light;
+      background: var(--bg) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><g transform='translate(40 52) scale(0.8)'><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='%230b0812' fill-opacity='.3' transform='translate(1.8 1.8)'/><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='%23ffffff' fill-opacity='.85'/></g><g transform='translate(212 34) scale(0.5)'><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='%230b0812' fill-opacity='.3' transform='translate(1.8 1.8)'/><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='%23ff4f9a' fill-opacity='.85'/></g><g transform='translate(262 170) scale(0.85)'><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='%230b0812' fill-opacity='.3' transform='translate(1.8 1.8)'/><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='%23ffffff' fill-opacity='.85'/></g><g transform='translate(130 214) scale(0.55)'><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='%230b0812' fill-opacity='.3' transform='translate(1.8 1.8)'/><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='%23ff4f9a' fill-opacity='.85'/></g><g transform='translate(36 282) scale(0.45)'><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='%230b0812' fill-opacity='.3' transform='translate(1.8 1.8)'/><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='%23ffffff' fill-opacity='.85'/></g><g transform='translate(196 292) scale(0.7)'><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='%230b0812' fill-opacity='.3' transform='translate(1.8 1.8)'/><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='%23ffffff' fill-opacity='.85'/></g></svg>") 0 0 / 320px 320px;
+      scrollbar-color: var(--line) var(--bg);
+    }
+    body { font-weight: 700; }
+    .font-medium { font-weight: 700; }
+    .entry-title { font: 400 clamp(1.6rem, 1.1rem + 1.9vw, 2.5rem)/1.1 var(--font-menu); text-transform: uppercase; letter-spacing: .02em; text-shadow: .06em .06em 0 var(--hot); }
+    body { position: relative; overflow-x: clip; min-height: 100svh; display: flex; flex-direction: column; }
+
+    /* Scene: Persona-style shards, slashes and stars around the edges, calm in the middle */
+    .scene { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
+      background: repeating-linear-gradient(-60deg, rgb(255 255 255 / .35) 0 2px, transparent 2px 26px), #ffe1ee; }
+    .shards { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .p5-star { position: absolute; width: var(--s); rotate: var(--r); filter: drop-shadow(6px 6px 0 #0b0812); }
+    @media (max-width: 767.98px) { .p5-star { opacity: .55; } .shards { opacity: .85; } }
+    .halftone {
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(-58deg, rgb(255 79 154 / .16) 0 2px, transparent 2px 13px),
+        repeating-linear-gradient(32deg, rgb(11 8 18 / .05) 0 1.5px, transparent 1.5px 13px);
+      -webkit-mask-image: linear-gradient(118deg, transparent 18%, #000 42%, rgb(0 0 0 / .45) 62%, transparent 82%);
+              mask-image: linear-gradient(118deg, transparent 18%, #000 42%, rgb(0 0 0 / .45) 62%, transparent 82%);
+    }
+    .doodle { position: absolute; width: var(--s); height: var(--s); rotate: var(--r); filter: drop-shadow(5px 5px 0 rgb(11 8 18 / .9)); }
+    @media (max-width: 767.98px) { .doodle { --s: 3.75rem !important; opacity: .7; } .doodle.big-only { display: none; } }
+    ::selection { background: var(--hot); color: var(--line); }
+    :focus-visible { outline: 3px solid var(--baby); outline-offset: 3px; border-radius: 4px; }
+    [tabindex="-1"]:focus { outline: none; }
+
+    .hand { font-family: var(--font-menu); font-weight: 400; text-transform: uppercase; letter-spacing: .04em; line-height: 1; }
+
+    .page:not([hidden]) { animation: page-in .22s var(--snap); }
+    @keyframes page-in { from { opacity: 0; translate: 0 6px; } }
+
+    @media (max-width: 767.98px) {
+      #nav-list { transform-origin: top right; transition: opacity .18s var(--snap), transform .18s var(--snap); }
+      @starting-style { #nav-list { opacity: 0; transform: translateY(-4px) scale(.97); } }
+    }
+
+    /* ---------- Type ---------- */
+    .font-display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
+    h2.font-display:not(.cut) { text-shadow: .06em .06em 0 var(--hot); }
+    .menu-type { font-family: var(--font-menu); font-weight: 400; text-transform: uppercase; letter-spacing: .05em; }
+
+    /* Cut-out title letters: each letter is its own scrap of paper */
+    .cut { position: relative; isolation: isolate; width: fit-content; display: flex; flex-wrap: wrap; align-items: center; row-gap: .08em; line-height: 1; }
+    .cut .w { display: inline-flex; margin-right: .3em; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(.07em .07em 0 var(--line)); }
+    /* A strip of torn halftone tape behind each word of a title */
+    .cut .w { position: relative; isolation: isolate; }
+    /* A ragged ink plate behind each word, like a ransom-note logo */
+    .cut .w::before {
+      content: ""; position: absolute; z-index: -1;
+      inset: -.1em -.2em -.1em -.16em;
+      background: var(--line);
+      clip-path: polygon(0 8%, 22% 0, 58% 6%, 100% 0, 97% 62%, 100% 100%, 40% 93%, 3% 100%);
+      rotate: -2deg;
+    }
+    .cut .w:nth-child(even)::before {
+      background: var(--hot); rotate: 2deg;
+      clip-path: polygon(3% 0, 64% 7%, 100% 2%, 98% 100%, 55% 92%, 0 100%, 2% 45%);
+    }
+
+    /* Letters tumble in one after another, and jiggle when you point at them */
+    @keyframes letter-in {
+      from { opacity: 0; translate: 0 -.9em; scale: 1.35; }
+      55%  { opacity: 1; translate: 0 .08em; scale: .94 1.06; }
+      to   { translate: 0 0; scale: 1; }
+    }
+    @keyframes jiggle {
+      25% { translate: 0 -.08em; scale: 1.08; }
+      50% { translate: 0 .03em; scale: .96 1.04; }
+      75% { translate: 0 -.03em; }
+    }
+    .js-build .cut.is-built .l { animation: letter-in .55s var(--pop) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
+    @media (prefers-reduced-motion: no-preference) {
+      html:not(.js-build) .page:not([hidden]) .cut .l { animation: letter-in .55s var(--pop) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .cut .l:hover { animation: jiggle .38s var(--snap); }
+    }
+    .cut .w:last-child { margin-right: 0; }
+    .cut .apos { display: inline-block; align-self: flex-start; margin: -.05em .02em 0; color: var(--line); font-size: .9em; text-shadow: .04em .04em 0 #fff; }
+    .cut .l {
+      display: inline-block;
+      padding: .06em .11em .02em;
+      margin-right: .03em;
+      transform: rotate(var(--rot, 0deg)) translateY(var(--dy, 0));
+      clip-path: polygon(var(--c1, 2%) 0, 100% var(--c2, 3%), calc(100% - var(--c3, 2%)) 100%, 0 calc(100% - var(--c4, 4%)));
+    }
+    .cut .l { font-size: calc(var(--fs, 1) * 1em); }
+    .cut .v0 { background: #fff; color: var(--line); font-family: "Abril Fatface", serif; text-transform: none; }
+    .cut .v1 { background: var(--line); color: #fff; outline: 2px solid #fff; outline-offset: -5px; }
+    .cut .v2 { background: var(--hot); color: var(--line); font-family: var(--font-cut); font-size: .86em; }
+    .cut .v3 { background: var(--baby); color: var(--line); font-family: var(--font-cut); font-size: .86em; }
+    .cut .v4 { background: #fff; color: var(--hot); font-family: "Abril Fatface", serif; }
+
+    /* ---------- Hand-inked panels (cards) ---------- */
+    .note, .tech-card, .surface-panel {
+      position: relative;
+      isolation: isolate;
+      background: #fff;
+      border-radius: 0;
+      box-shadow: 7px 7px 0 var(--line), 13px 13px 0 var(--shade, var(--hot));
+      rotate: var(--r, 0deg);
+      transition: rotate .18s var(--snap), translate .18s var(--snap), box-shadow .18s var(--snap);
+    }
+    /* Wobbly ink outline, drawn on its own layer so the text stays crisp */
+    .note::before, .tech-card::before, .surface-panel::before {
+      content: "";
+      position: absolute; inset: -2px;
+      border: 3.5px solid var(--line);
+      border-radius: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    /* Cel-shade crosshatching along the shadow side (right and bottom) */
+    .note::after, .tech-card::after, .surface-panel::after {
+      content: "";
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        linear-gradient(135deg, transparent 0 calc(100% - 3.4rem), var(--shade, var(--hot)) calc(100% - 3.4rem) calc(100% - 2.6rem), transparent calc(100% - 2.6rem) calc(100% - 2.1rem), var(--line) calc(100% - 2.1rem)),
+        linear-gradient(-45deg, transparent 0 calc(100% - 1.6rem), var(--line) calc(100% - 1.6rem));
+    }
+    .note > *, .tech-card > *, .surface-panel > * { position: relative; z-index: 3; }
+    :is(.note, .tech-card):nth-child(4n+1) { --r: -2deg;   --shade: var(--hot); }
+    :is(.note, .tech-card):nth-child(4n+2) { --r: 1.5deg;  --shade: var(--baby); }
+    :is(.note, .tech-card):nth-child(4n+3) { --r: -1deg;   --shade: var(--baby); }
+    :is(.note, .tech-card):nth-child(4n+4) { --r: 2deg;    --shade: var(--hot); }
+    @media (max-width: 639.98px) {
+      :is(.note, .tech-card) { rotate: calc(var(--r, 0deg) * .5); }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .note:hover, .tech-card:hover { rotate: 0deg; translate: -3px -3px; box-shadow: 10px 10px 0 var(--line), 17px 17px 0 var(--shade, var(--hot)); }
+    }
+
+    .page-sub {
+      display: inline-block; position: relative; margin-top: 1.4rem; max-width: 46ch;
+      padding: .7rem 1.1rem .75rem; rotate: -1.2deg;
+      background: #fff; border: 3px solid var(--line);
+      box-shadow: 5px 5px 0 var(--line), 9px 9px 0 var(--baby);
+      font-size: clamp(1.05rem, .98rem + .3vw, 1.2rem); line-height: 1.45; color: var(--ink);
+    }
+    .page-sub span { display: block; margin-top: .25rem; font-size: .85em; color: var(--hot); }
+    .page-sub::before {
+      content: ""; position: absolute; left: 1.6rem; top: -11px; width: 18px; height: 18px;
+      background: #fff; border-left: 3px solid var(--line); border-top: 3px solid var(--line); rotate: 45deg;
+    }
+    .tech-card { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; padding: 1rem 1rem 1.1rem; }
+    .tech-card { position: relative; cursor: help; }
+    .tech-card:focus-visible { outline: 3px solid var(--hot); outline-offset: 4px; }
+    .info-dot {
+      position: absolute; right: .7rem; top: .7rem; z-index: 3;
+      display: grid; place-items: center; width: 1.45rem; height: 1.45rem;
+      background: var(--line); color: #fff; border-radius: 50%;
+      font: 400 .85rem/1 "Abril Fatface", serif;
+      box-shadow: 2px 2px 0 var(--hot);
+    }
+    .info {
+      position: absolute; left: 50%; bottom: calc(100% + 14px); z-index: 30;
+      width: min(16rem, 78vw); padding: .7rem .85rem .75rem;
+      background: #fff; border: 3px solid var(--line); border-radius: 6px;
+      box-shadow: 5px 5px 0 var(--line), 9px 9px 0 var(--hot);
+      font-size: .95rem; font-weight: 700; line-height: 1.4; color: var(--ink); text-align: left;
+      translate: calc(-50% + var(--dx, 0px)) 14px; rotate: 6deg; scale: .55; transform-origin: 50% 110%;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity .14s var(--snap), translate .38s cubic-bezier(.34, 1.56, .64, 1), rotate .38s cubic-bezier(.34, 1.56, .64, 1), scale .38s cubic-bezier(.34, 1.56, .64, 1), visibility 0s .2s;
+    }
+    .info b, .info .w { display: inline-block; opacity: 0; transition: opacity .12s var(--snap), translate .3s cubic-bezier(.34, 1.56, .64, 1), scale .3s cubic-bezier(.34, 1.56, .64, 1); }
+    .info b { translate: -14px 0; scale: .7; transform-origin: 0 50%; }
+    .info .w { translate: 0 .45em; }
+    .tech-card:focus-visible .info :is(b, .w), .tech-card.is-open .info :is(b, .w) { opacity: 1; translate: 0 0; scale: 1; }
+    .tech-card:focus-visible .info b, .tech-card.is-open .info b { transition-delay: .12s; }
+    .tech-card:focus-visible .info .w, .tech-card.is-open .info .w { transition-delay: calc(.22s + var(--i) * 22ms); }
+    @media (hover: hover) and (pointer: fine) {
+      .tech-card:hover .info :is(b, .w) { opacity: 1; translate: 0 0; scale: 1; }
+      .tech-card:hover .info b { transition-delay: .12s; }
+      .tech-card:hover .info .w { transition-delay: calc(.22s + var(--i) * 22ms); }
+    }
+    @media (prefers-reduced-motion: reduce) { .info b, .info .w { translate: 0 0; scale: 1; transition: opacity .15s ease; } }
+    .info b { display: block; width: fit-content; margin-bottom: .2rem; font: 400 .8rem/1 var(--font-menu); letter-spacing: .06em; text-transform: uppercase; color: var(--hot); }
+    .info::after {
+      content: ""; position: absolute; left: calc(50% - 9px - var(--dx, 0px)); bottom: -11px; width: 16px; height: 16px;
+      background: #fff; border-right: 3px solid var(--line); border-bottom: 3px solid var(--line); rotate: 45deg;
+    }
+    .tech-card:focus-visible .info, .tech-card.is-open .info { opacity: 1; visibility: visible; translate: calc(-50% + var(--dx, 0px)) 0; rotate: -1.5deg; scale: 1; transition-delay: 0s; }
+    @media (hover: hover) and (pointer: fine) { .tech-card:hover .info { opacity: 1; visibility: visible; translate: calc(-50% + var(--dx, 0px)) 0; rotate: -1.5deg; scale: 1; transition-delay: 0s; } }
+    .tech-card:hover, .tech-card:focus-visible, .tech-card.is-open { z-index: 20; }
+
+    .tech-card .logo img { width: 38%; height: auto; transition: transform .35s var(--pop); filter: drop-shadow(2px 3px 0 rgb(11 8 18 / .2)); }
+    .tech-card { align-items: center; text-align: center; padding: .6rem .6rem 1rem; gap: 0; }
+    .tech-card > span:not([class]) { display: flex; flex-direction: column; align-items: center; }
+    .tech-card > span:not([class]) > .text-small { margin-top: .55rem; }
+    .tech-card .info-dot { top: 1.1rem; right: 1.1rem; }
+    .tech-card b, .note h3 { font-family: var(--font-menu); font-weight: 400; text-transform: uppercase; letter-spacing: .035em; font-size: 1.2em; line-height: 1.15; }
+
+
+    /* Hobby cards are jagged shards: the outline and shadow follow the cut shape */
+    li.note.hobby { background: none !important; box-shadow: none !important;
+      filter: drop-shadow(3px 0 0 var(--line)) drop-shadow(-3px 0 0 var(--line)) drop-shadow(0 3px 0 var(--line)) drop-shadow(0 -3px 0 var(--line)) drop-shadow(9px 10px 0 var(--shade, var(--hot))); }
+    li.note.hobby::before, li.note.hobby::after { display: none; }
+    li.note.hobby .hob { position: relative; background: #fff; clip-path: var(--cut); padding: 1rem 1rem 1.5rem; }
+    li.note.hobby .hob::after { content: ""; position: absolute; right: 0; bottom: 0; width: 3.5rem; height: 3.5rem; background: linear-gradient(135deg, transparent 50%, var(--line) 50%); pointer-events: none; }
+    li.note.hobby:nth-child(3n+1) { --cut: polygon(0 3%, 62% 0, 100% 4%, 97% 58%, 100% 100%, 30% 97%, 3% 100%, 0 46%); }
+    li.note.hobby:nth-child(3n+2) { --cut: polygon(4% 0, 100% 2%, 98% 40%, 100% 96%, 58% 100%, 0 97%, 2% 55%); }
+    li.note.hobby:nth-child(3n)   { --cut: polygon(0 0, 44% 3%, 100% 0, 96% 50%, 99% 98%, 6% 100%, 0 70%); }
+    li.note.hobby:nth-child(3n+2) { translate: 0 1.5rem; }
+    .hobby .hob-art { clip-path: polygon(0 6%, 100% 0, 96% 92%, 4% 100%); box-shadow: none; }
+    .hobby:nth-child(even) .hob-art { clip-path: polygon(3% 0, 100% 5%, 100% 100%, 0 93%); }
+    .hobby .hob-art::after { content: none; }
+    .hob-art.trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; background: var(--line); }
+    .hob-art.trio img { grid-row: 1; width: 160%; height: 100%; object-fit: cover; }
+    .hob-art.trio img:nth-child(1) { grid-column: 1; clip-path: polygon(0 0, 100% 0, 62% 100%, 0 100%); }
+    .hob-art.trio img:nth-child(2) { grid-column: 2; margin-left: -35%; clip-path: polygon(40% 0, 100% 0, 62% 100%, 2% 100%); }
+    .hob-art.trio img:nth-child(3) { grid-column: 3; margin-left: -70%; width: 170%; clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%); }
+    @media (max-width: 767.98px) { li.note.hobby:nth-child(3n+2) { translate: none; } li.note.hobby:nth-child(even) { translate: 0 1rem; } }
+    /* Tech logos sit in a cut shard too */
+    .tech-card .logo { clip-path: polygon(0 5%, 100% 0, 97% 94%, 3% 100%); }
+    .tech-card:nth-child(even) .logo { clip-path: polygon(4% 0, 100% 6%, 100% 100%, 0 95%); }
+
+    /* Pastel paper for the small cards, one tint after another */
+    li.note:nth-child(4n+1), .tech-card:nth-child(4n+1) { background: #fff1f7; }
+    li.note:nth-child(4n+2), .tech-card:nth-child(4n+2) { background: #eef7ff; }
+    li.note:nth-child(4n+3), .tech-card:nth-child(4n+3) { background: #f5f0ff; }
+    li.note:nth-child(4n+4), .tech-card:nth-child(4n+4) { background: #fff6ec; }
+
+    /* Icons are stickers: inked edge, hard shadow, a little tilt */
+    /* Trading-card layout: a big picture window, a slanted name label, one short line */
+    .hobby { padding: 0; }
+    .hob {
+      display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%;
+      padding: .7rem .7rem 1.1rem; text-align: center; cursor: pointer; border-radius: inherit;
+    }
+    .hob:focus-visible { outline: 3px solid var(--hot); outline-offset: 5px; }
+    .hob-art, .tech-card .logo {
+      position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3;
+      border: 2.5px solid var(--line); border-radius: 6px; overflow: hidden;
+      background:
+        linear-gradient(135deg, transparent 0 72%, rgb(11 8 18 / .12) 72% 73%, transparent 73% 76%, rgb(11 8 18 / .12) 76% 77%, transparent 77%),
+        repeating-linear-gradient(-45deg, transparent 0 7px, rgb(11 8 18 / .07) 7px 8px),
+        radial-gradient(circle at 50% 55%, #fff 0 34%, transparent 34.5%),
+        repeating-conic-gradient(from 4deg at 50% 55%, rgb(255 255 255 / .55) 0 6deg, transparent 6deg 15deg),
+        var(--tint, #ffe1ef);
+      box-shadow: inset 0 0 0 3px #fff;
+      rotate: 0deg;
+    }
+    .hob-art img {
+      width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1) contrast(1.05);
+      transition: transform .45s var(--pop);
+    }
+    .hobby .hob-art { background: var(--tint); box-shadow: inset 0 0 0 3px #fff; }
+    .hobby .hob-art::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 3px #fff; pointer-events: none; }
+    .hob-name, .tech-card b {
+      position: relative; z-index: 3; display: inline-block; margin-top: -1.1rem;
+      padding: .3rem .75rem .25rem; rotate: -2.5deg;
+      background: var(--line); color: #fff; box-shadow: 3px 3px 0 var(--hot);
+      font: 400 clamp(1rem, .85rem + .55vw, 1.4rem)/1.1 var(--font-menu); letter-spacing: .04em; text-transform: uppercase;
+      clip-path: polygon(0 4%, 100% 0, 97% 100%, 2% 94%);
+    }
+    .hobby:nth-child(even) .hob-name, .tech-card:nth-child(even) b { rotate: 2deg; box-shadow: 3px 3px 0 var(--baby); }
+    .hob-line { margin-top: .7rem; font-size: clamp(.9rem, .85rem + .25vw, 1.08rem); line-height: 1.35; color: var(--dusk); }
+    .hob-more {
+      display: inline-flex; align-items: center; gap: .45rem; margin-top: .85rem; padding: .45rem .85rem .4rem;
+      background: var(--hot); color: #fff; border: 2.5px solid var(--line); box-shadow: 3px 3px 0 var(--line);
+      font: 400 clamp(.95rem, .85rem + .35vw, 1.15rem)/1 var(--font-menu); letter-spacing: .06em; text-transform: uppercase;
+      rotate: -2.5deg; clip-path: polygon(0 6%, 100% 0, 97% 100%, 2% 94%);
+      transition: rotate .2s var(--pop), background-color .15s;
+    }
+    .hob-more::after {
+      content: ""; width: .95em; height: .7em; background: #fff;
+      clip-path: polygon(0 35%, 55% 35%, 55% 0, 100% 50%, 55% 100%, 55% 65%, 0 65%);
+    }
+    .hobby:nth-child(even) .hob-more { rotate: 2deg; background: var(--line); box-shadow: 3px 3px 0 var(--hot); }
+    @media (hover: hover) and (pointer: fine) { .hob:hover .hob-more { rotate: 0deg; background: var(--baby); color: var(--line); } .hob:hover .hob-more::after { background: var(--line); } }
+    @media (hover: hover) and (pointer: fine) {
+      .hob:hover .hob-art img { transform: scale(1.08) rotate(-1.5deg); }
+      .tech-card:hover .logo img { transform: scale(1.12) rotate(-6deg) translateY(-4px); }
+    }
+    li.note > svg {
+      border: 2.5px solid var(--line); border-radius: 14px;
+      box-shadow: 3px 3px 0 var(--line);
+      rotate: -4deg;
+      transition: rotate .25s var(--pop), scale .25s var(--pop);
+    }
+    li.note:nth-child(even) > svg { rotate: 4deg; }
+
+    .tech-card:nth-child(even) .logo { rotate: 4deg; }
+    @media (hover: hover) and (pointer: fine) {
+      li.note:hover > svg, .tech-card:hover .logo { rotate: 0deg; scale: 1.12; animation: wobble .5s var(--snap); }
+      .tag { transition: rotate .2s var(--pop), scale .2s var(--pop); }
+      .tag:hover { rotate: 0deg; scale: 1.08; }
+    }
+    @keyframes wobble { 30% { rotate: -9deg; } 60% { rotate: 6deg; } 80% { rotate: -2deg; } }
+    .note:active, .tech-card:active { translate: 2px 2px; }
+    .note, .tech-card { transition: rotate .25s var(--pop), translate .25s var(--pop), box-shadow .25s var(--pop), transform .18s ease-out; }
+
+    /* ---------- Controls ---------- */
+    .btn {
+      display: inline-block;
+      padding: .7rem 1.6rem;
+      border: 3px solid var(--line);
+      border-radius: 4px;
+      background: #fff;
+      color: var(--line);
+      font-family: var(--font-menu); font-weight: 400;
+      text-transform: uppercase; letter-spacing: .05em;
+      box-shadow: 5px 5px 0 var(--line);
+      transition: transform .18s var(--pop), box-shadow .18s var(--pop), background-color .16s var(--snap);
+    }
+    .btn-primary { background: var(--hot); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--line); }
+    }
+    .btn:active { transform: translate(5px, 5px) scale(.97); box-shadow: 0 0 0 var(--line); transition-duration: .06s; }
+
+    .tag {
+      display: inline-flex; align-items: center;
+      padding: .15rem .7rem;
+      border: 2.5px solid var(--line);
+      background: var(--tint, var(--hot));
+      color: var(--line);
+      box-shadow: 3px 3px 0 var(--line);
+      rotate: var(--r, 0deg);
+      font-family: var(--font-menu); font-weight: 400;
+      text-transform: uppercase; letter-spacing: .05em; font-size: .8125rem;
+    }
+
+    /* Nav: slanted menu words; the current page sits on a skewed pink block */
+    .nav-link { position: relative; isolation: isolate; }
+    .nav-link:not([aria-current="page"])::after {
+      content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .15rem; height: 4px;
+      background: var(--hot); border-radius: 4px;
+      scale: 0 1; transform-origin: left; transition: scale .22s var(--snap);
+    }
+    @media (hover: hover) and (pointer: fine) { .nav-link:hover::after { scale: 1 1; } }
+    .nav-link[aria-current="page"] { color: var(--line); }
+    .nav-link[aria-current="page"]::before {
+      content: ""; position: absolute; inset: .1rem 0;
+      z-index: -1;
+      background: var(--hot);
+      border: 2.5px solid var(--line);
+      box-shadow: 3px 3px 0 var(--line);
+      rotate: -2deg;
+    }
+
+    /* ---------- Agentic build ---------- */
+    .js-build [data-build] { opacity: 0; }
+    .js-build [data-build].is-built {
+      opacity: 1;
+      animation: wipe .5s var(--snap) backwards;
+    }
+    @keyframes wipe {
+      from { clip-path: inset(0 100% 100% 0); }
+      to   { clip-path: inset(-20px -20px -20px -20px); }
+    }
+    /* A card being pulled in from past the edge of the screen */
+    .js-build [data-build].is-carried {
+      opacity: 1; z-index: 40;
+      scale: .92; rotate: var(--tilt, -6deg);
+      box-shadow: 14px 14px 0 var(--line), 20px 20px 0 var(--shade, var(--hot));
+      transition: none;
+    }
+    /* Layered cards: the empty card slams down, then its pieces are drawn in */
+    .js-build [data-build].is-shell { opacity: 1; animation: slam .5s var(--pop) backwards; }
+    @keyframes slam {
+      from { scale: .92; rotate: var(--tilt, -6deg); }
+      45%  { scale: 1.035 .97; }
+    }
+    .js-build [data-part] { opacity: 0; }
+    .js-build [data-part].is-in { opacity: 1; animation: wipe .45s var(--snap) backwards; }
+    .js-build [data-build].is-layered.is-built { animation: none; }
+    .js-build .tickers.is-unrolling { opacity: 1; }
+
+    /* Landing impact: comic action lines and sparkles around the card */
+    .impact {
+      position: absolute; top: 0; left: 0; z-index: 57;
+      pointer-events: none; overflow: visible;
+      animation: impact .65s var(--snap) forwards;
+    }
+    .impact .spark { transform-box: fill-box; transform-origin: center; animation: spark .65s var(--snap) forwards; }
+    @keyframes impact {
+      from { opacity: 1; scale: .82; }
+      60%  { opacity: 1; }
+      to   { opacity: 0; scale: 1.1; }
+    }
+    @keyframes spark { from { rotate: -40deg; scale: .4; } to { rotate: 20deg; scale: 1.15; } }
+
+    #agents { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 60; pointer-events: none; }
+    .agent { position: absolute; top: 0; left: 0; will-change: transform; transition: opacity .35s ease, scale .35s var(--snap); }
+    .agent svg {
+      display: block; width: 28px; height: 28px;
+      filter: drop-shadow(2px 3px 0 rgb(11 8 18 / .85));
+      transform-origin: 3px 2px;
+      transition: scale .09s ease-out;
+    }
+    .agent.is-press svg { scale: .72; rotate: -8deg; }
+    .agent-tag {
+      position: absolute; left: 19px; top: 21px;
+      padding: 2px 8px 3px;
+      background: var(--c); color: var(--line);
+      border: 2px solid var(--line); border-radius: 3px 999px 999px 999px;
+      box-shadow: 2px 2px 0 var(--line);
+      font: 400 12px/1.2 var(--font-menu); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+      opacity: 0; scale: .6; transform-origin: top left;
+      transition: opacity .2s var(--snap), scale .25s var(--pop);
+    }
+    .agent.is-busy .agent-tag { opacity: 1; scale: 1; }
+
+    /* Sparkles that pop out wherever you click */
+    .pop { position: absolute; top: 0; left: 0; z-index: 61; pointer-events: none; overflow: visible; }
+    .pop path { transform-box: fill-box; transform-origin: center; animation: pop-out .55s var(--snap) forwards; }
+    @keyframes pop-out {
+      from { translate: 0 0; scale: .3; opacity: 1; }
+      to   { translate: var(--dx) var(--dy); scale: 1; rotate: 90deg; opacity: 0; }
+    }
+    .agent.is-hidden { opacity: 0; scale: .4; }
+
+    .frame {
+      position: absolute; top: 0; left: 0;
+      width: 0; height: 0;
+      z-index: 58;
+      border: 2px solid var(--wire);
+      background:
+        repeating-linear-gradient(135deg, rgb(74 99 224 / .18) 0 6px, transparent 6px 12px),
+        rgb(255 255 255 / .7);
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+    .frame::before, .frame::after {
+      content: ""; position: absolute;
+      width: 8px; height: 8px;
+      background: #fff; border: 2px solid var(--line);
+    }
+    .frame::before { left: -5px; top: -5px; }
+    .frame::after { right: -5px; bottom: -5px; }
+    .frame i {
+      position: absolute; left: 50%; bottom: 0;
+      translate: -50% 160%;
+      padding: 1px 8px;
+      background: var(--baby); color: var(--line);
+      border: 2px solid var(--line);
+      font: 400 12px/1.4 var(--font-menu);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .frame.is-done { opacity: 0; }
+
+    .ring {
+      position: absolute; top: 0; left: 0;
+      width: var(--d, 18px); height: var(--d, 18px);
+      margin: calc(var(--d, 18px) / -2) 0 0 calc(var(--d, 18px) / -2);
+      border: 3px solid currentColor; border-radius: 50%;
+      pointer-events: none; z-index: 59;
+      animation: ring .55s var(--snap) forwards;
+    }
+    @keyframes ring {
+      from { scale: .2; opacity: 1; }
+      to   { scale: var(--s, 2.6); opacity: 0; border-width: 1px; }
+    }
+
+    /* ---------- Maximalist comic layer ---------- */
+    /* Speech bubble */
+    .speech {
+      position: relative; display: inline-block;
+      margin-bottom: 1.25rem; padding: .5rem 1.1rem .55rem;
+      background: #fff; color: var(--line);
+      border: 3px solid var(--line); border-radius: 999px;
+      box-shadow: 4px 4px 0 var(--hot);
+      font: 400 clamp(1rem, .9rem + .4vw, 1.25rem)/1 var(--font-menu);
+      text-transform: uppercase; letter-spacing: .05em;
+      rotate: -4deg;
+    }
+    .speech::after {
+      content: ""; position: absolute; left: 1.75rem; bottom: -10px;
+      width: 16px; height: 16px; background: #fff;
+      border-right: 3px solid var(--line); border-bottom: 3px solid var(--line);
+      transform: rotate(45deg) skew(14deg, 14deg);
+    }
+    /* Narration caption box */
+    .caption {
+      position: relative;
+      padding: 1.6rem 1.35rem 1.1rem;
+      background: #fff1f7; color: var(--line);
+      border: 3px solid var(--line); border-radius: 6px;
+      box-shadow: 6px 6px 0 var(--line), 11px 11px 0 var(--baby);
+      rotate: -1.5deg;
+    }
+    .caption { border-color: transparent; }
+    .caption::before {
+      content: ""; position: absolute; inset: -3px; z-index: 2; pointer-events: none;
+      border: 3.5px solid var(--line); border-radius: 8px; }
+    .cap-hatch {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+      background:
+        linear-gradient(135deg, transparent 0 calc(100% - 2.4rem), var(--hot) calc(100% - 2.4rem) calc(100% - 1.8rem), transparent calc(100% - 1.8rem) calc(100% - 1.4rem), var(--line) calc(100% - 1.4rem));
+      opacity: 1;
+      -webkit-mask-image: none;
+              mask-image: none;
+    }
+    .cap-tag { z-index: 3; }
+    .caption::after {
+      content: ""; position: absolute; right: -14px; top: -12px; width: 74px; height: 24px; rotate: 18deg;
+      background: repeating-linear-gradient(-45deg, rgb(255 255 255 / .6) 0 6px, transparent 6px 12px), rgb(124 200 255 / .85);
+      border: 2px solid rgb(11 8 18 / .25);
+    }
+    .cap-tag {
+      position: absolute; left: -.6rem; top: -1.05rem;
+      padding: .3rem .75rem .25rem;
+      background: var(--line); color: #fff;
+      font: 400 clamp(.95rem, .85rem + .35vw, 1.15rem)/1.1 var(--font-menu); letter-spacing: .04em; text-transform: uppercase;
+      box-shadow: 4px 4px 0 var(--hot);
+      rotate: -3deg;
+      clip-path: polygon(0 0, 100% 0, 97% 100%, 2% 100%);
+    }
+    .note > .tail { position: absolute; z-index: 4; left: -30px; top: 3.25rem; width: 34px; height: 30px; }
+    @media (max-width: 1023.98px) { .note > .tail { left: 3rem; top: -28px; rotate: 90deg; } }
+
+    /* Two ticker tapes crossing the page */
+    .tickers { position: relative; height: clamp(9rem, 15vw, 12rem); margin-top: clamp(3.5rem, 7vw, 5.5rem); margin-inline: calc(50% - 50vw); }
+    .band { position: absolute; left: -5%; right: -5%; top: 50%; overflow: hidden; padding: .8rem 0; border-block: 12px solid transparent; box-shadow: 0 7px 0 rgb(11 8 18 / .35); }
+    .band-a { z-index: 2; background: var(--line); color: var(--hot); border-image: repeating-linear-gradient(-45deg, var(--hot) 0 12px, var(--line) 12px 24px) 12; rotate: -3deg; translate: 0 -78%; }
+    .band-b { background: var(--hot); color: var(--line); border-image: repeating-linear-gradient(-45deg, #fff 0 12px, var(--line) 12px 24px) 12; rotate: 2.5deg; translate: 0 -8%; }
+    .track { display: flex; width: max-content; animation: tick 120s linear infinite; }
+    .band-b .track { animation-duration: 144s; animation-direction: reverse; }
+    .track span {
+      display: inline-flex; align-items: center; gap: .7em; padding-right: .7em;
+      font-family: var(--font-display); font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem); line-height: 1.1;
+      text-transform: uppercase; white-space: nowrap;
+    }
+    .track span::after {
+      content: ""; width: .75em; height: .75em; background: currentColor;
+      -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='black'/></svg>") center / contain no-repeat;
+              mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'><path d='M0-9C1.2-1.2 1.2-1.2 9 0 1.2 1.2 1.2 1.2 0 9-1.2 1.2-1.2 1.2-9 0-1.2-1.2-1.2-1.2 0-9Z' fill='black'/></svg>") center / contain no-repeat;
+    }
+    @keyframes tick { to { transform: translateX(-50%); } }
+
+    /* Starburst stickers */
+    .burst { display: inline-grid; place-items: center; width: var(--size, 6.5rem); aspect-ratio: 1; rotate: var(--r, 10deg); filter: drop-shadow(4px 4px 0 var(--line)); flex-shrink: 0; }
+    .burst svg { grid-area: 1 / 1; width: 100%; height: 100%; }
+    .burst b { grid-area: 1 / 1; padding: 0 20%; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: calc(var(--size, 6.5rem) * .19); line-height: .95; text-transform: uppercase; color: var(--line); }
+
+    /* Drawn browser window for a site that is being rebuilt */
+    .site-mock { overflow: hidden; border: 2.5px solid var(--line); border-radius: 6px; background: #fff; }
+    .site-bar { display: flex; align-items: center; gap: .4rem; padding: .5rem .7rem; background: var(--pink); border-bottom: 2.5px solid var(--line); }
+    .site-bar i { width: .7rem; height: .7rem; border: 2px solid var(--line); border-radius: 50%; background: var(--hot); }
+    .site-bar i:nth-child(2) { background: var(--baby); }
+    .site-bar i:nth-child(3) { background: var(--lilac); }
+    .site-bar span { flex: 1; margin-left: .5rem; padding: .15rem .65rem; background: #fff; border: 2px solid var(--line); border-radius: 999px; font: 600 .8rem/1.3 var(--font-body); color: var(--line); }
+    .site-stage {
+      position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size;
+      background: repeating-linear-gradient(-45deg, rgb(255 79 154 / .22) 0 3px, transparent 3px 14px), var(--sky);
+    }
+    .site-logo { position: relative; z-index: 1; display: flex; gap: 2cqi; rotate: -4deg; filter: drop-shadow(1.2cqi 1.2cqi 0 var(--line)); }
+    .site-logo b {
+      display: grid; place-items: center; width: 19cqi; height: 21cqi;
+      font: 400 15cqi/1 var(--font-display); color: var(--line); background: #fff;
+      clip-path: polygon(4% 2%, 100% 0, 96% 100%, 0 94%);
+    }
+    .site-logo b:first-child { background: var(--line); color: #fff; rotate: -6deg; }
+    .site-logo b:last-child { background: var(--hot); rotate: 5deg; translate: 0 2cqi; font-family: var(--font-cut); font-size: 12cqi; }
+    .police {
+      position: absolute; z-index: 2; left: -20%; right: -20%; overflow: hidden; white-space: nowrap;
+      padding: .9cqi 0; background: var(--line); color: var(--hot);
+      border-block: 1.4cqi solid transparent;
+      border-image: repeating-linear-gradient(-45deg, var(--hot) 0 8px, var(--line) 8px 16px) 6;
+      font: 400 max(.7rem, 3.6cqi)/1.1 var(--font-display); letter-spacing: .08em; text-transform: uppercase;
+      box-shadow: 0 .8cqi 0 rgb(11 8 18 / .35);
+    }
+    .police span { display: inline-block; padding-right: 2em; }
+    .police-a { top: 12%; rotate: -11deg; }
+    .police-b { bottom: 10%; rotate: 8deg; background: var(--hot); color: var(--line); border-image: repeating-linear-gradient(-45deg, #fff 0 8px, var(--line) 8px 16px) 6; }
+    .police-c { top: 44%; rotate: 32deg; z-index: 0; opacity: .9; background: #fff; color: var(--line); border-image: repeating-linear-gradient(-45deg, var(--baby) 0 8px, var(--line) 8px 16px) 6; }
+    @media (prefers-reduced-motion: no-preference) {
+      .police .run { animation: police 14s linear infinite; }
+      .police-b .run { animation-direction: reverse; animation-duration: 17s; }
+      .police-c .run { animation-duration: 22s; }
+    }
+    @keyframes police { to { translate: -50% 0; } }
+
+    /* Credits: quiet, at the very bottom of About me */
+    .credits { margin-top: clamp(4rem, 8vw, 6rem); margin-bottom: -2rem; margin-left: calc(50% - 50vw + 1rem); max-width: 46ch; padding: .4rem .6rem; background: rgb(255 255 255 / .75); border-radius: 4px; font-size: .72rem; font-weight: 400; opacity: .8; line-height: 1.6; color: var(--dusk); opacity: .7; }
+    .credits a { text-decoration: underline; text-underline-offset: 2px; }
+    .credits a:hover { color: var(--berry); }
+
+    /* Footer: a strip of torn paper, off-center and taped down */
+    .site-foot {
+      margin-top: clamp(3rem, 5vw, 4.5rem); padding-top: 6px; overflow-x: clip;
+      filter: drop-shadow(0 -3px 0 var(--line)) drop-shadow(0 -5px 0 var(--hot));
+    }
+    .foot-paper {
+      position: relative; width: 100%;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem;
+      padding: 2rem clamp(1.25rem, 4vw, 3rem) 1.4rem clamp(1.25rem, 6vw, 5.5rem);
+      background: #fff;
+      clip-path: polygon(0 16px, 4% 4px, 9% 13px, 15% 0, 22% 11px, 28% 3px, 35% 15px, 42% 2px, 49% 12px, 55% 0, 62% 14px, 69% 4px, 76% 13px, 83% 1px, 89% 12px, 95% 3px, 100% 10px, 100% 100%, 0 100%);
+      border-right: 3px solid var(--line); border-bottom: 3px solid var(--line);
+      border-right: 0;
+      border-top: 0;
+    }
+    .foot-sign { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+    .foot-by { font: 400 1rem/1 var(--font-menu); letter-spacing: .06em; text-transform: uppercase; color: var(--dusk); }
+    .foot-logo { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.6rem); line-height: 1; rotate: -3deg; }
+    .foot-tag {
+      display: inline-block; margin-right: .35rem; padding: .2rem .6rem .15rem; rotate: -3deg;
+      background: var(--line); color: #fff; box-shadow: 3px 3px 0 var(--hot);
+      font: 400 1.05rem/1.1 var(--font-menu); letter-spacing: .05em; text-transform: uppercase;
+    }
+
+
+    /* ---------- Title screen (Persona-inspired, in our pink and blue) ---------- */
+    .title-screen {
+      position: fixed; inset: 0; z-index: 200; overflow: hidden; color: #fff;
+      background:
+        repeating-linear-gradient(-62deg, rgb(255 255 255 / .1) 0 3px, transparent 3px 22px),
+        var(--hot);
+      display: grid; grid-template-columns: 1.15fr 1fr; align-items: center;
+      padding: clamp(1.25rem, 4vw, 3.5rem);
+    }
+    .title-screen[hidden] { display: none; }
+    .has-title .title-screen[hidden] { display: grid; }
+    .ts-slab { position: absolute; inset: -20% -10%; background: var(--line); clip-path: polygon(52% 0, 100% 0, 100% 100%, 30% 100%); }
+    .ts-slab2 { position: absolute; inset: -20% -10%; background: var(--baby); clip-path: polygon(49% 0, 52% 0, 30% 100%, 26.5% 100%); }
+    .ts-rays {
+      position: absolute; left: 30%; top: 50%; width: 170vmax; aspect-ratio: 1; translate: -50% -50%;
+      background: repeating-conic-gradient(rgb(255 255 255 / .14) 0 7deg, transparent 7deg 18deg);
+      mask: radial-gradient(closest-side, #000 35%, transparent 75%);
+      animation: ts-spin 60s linear infinite;
+    }
+    @keyframes ts-spin { to { rotate: 360deg; } }
+    .ts-burst { position: absolute; left: 31%; top: 49%; width: min(62vmin, 40rem); translate: -50% -50%; rotate: -8deg; filter: drop-shadow(10px 10px 0 var(--line)); }
+    .ts-left { position: relative; z-index: 1; display: grid; justify-items: start; gap: 1rem; }
+    .ts-logo { font-size: clamp(3.2rem, 1.6rem + 7vw, 8.5rem); line-height: .9; rotate: -8deg; margin-left: clamp(0rem, 3vw, 3rem); }
+    .ts-sub {
+      margin: clamp(.5rem, 2vw, 1.5rem) 0 0 clamp(1rem, 5vw, 5rem); padding: .4rem .9rem; rotate: -5deg;
+      background: var(--line); color: #fff; box-shadow: 5px 5px 0 var(--baby);
+      font: 400 clamp(.9rem, .75rem + .5vw, 1.25rem)/1 var(--font-menu); letter-spacing: .08em; text-transform: uppercase;
+    }
+    .ts-menu { position: relative; z-index: 1; display: grid; justify-items: end; gap: clamp(.75rem, 2.4vw, 1.75rem); padding-right: clamp(0rem, 3vw, 3rem); list-style: none; margin: 0; }
+    .ts-item {
+      position: relative; display: inline-grid; place-items: center; padding: .1em .5em .05em;
+      background: none; border: 0; cursor: pointer; color: #fff;
+      font: 400 clamp(2.6rem, 1.6rem + 4vw, 5.5rem)/1 var(--font-display); text-transform: uppercase; letter-spacing: .02em;
+      -webkit-text-stroke: 3px var(--line); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--line);
+      transform: skewX(-10deg) rotate(var(--r, -4deg)); transition: transform .18s var(--pop), color .12s;
+    }
+    .ts-item:nth-child(2) { --r: 3deg; margin-right: clamp(1rem, 6vw, 5rem); }
+    .ts-item span { position: relative; z-index: 1; }
+    .ts-item::before {
+      content: ""; position: absolute; inset: -.12em -.35em; z-index: 0; background: var(--baby);
+      clip-path: polygon(0 44%, 22% 4%, 84% 0, 100% 38%, 86% 100%, 16% 94%);
+      filter: drop-shadow(6px 6px 0 var(--line)); opacity: 0; scale: .4; transition: opacity .1s, scale .22s var(--pop);
+    }
+    .ts-item[aria-current="true"] { color: var(--line); -webkit-text-stroke: 3px #fff; text-shadow: 5px 5px 0 #fff; transform: skewX(-10deg) rotate(var(--r, -4deg)) scale(1.08); }
+    .ts-item[aria-current="true"]::before { opacity: 1; scale: 1; animation: ts-wiggle .32s steps(1) infinite; }
+    @keyframes ts-wiggle {
+      0% { clip-path: polygon(0 44%, 22% 4%, 84% 0, 100% 38%, 86% 100%, 16% 94%); }
+      50% { clip-path: polygon(3% 36%, 18% 8%, 88% 4%, 97% 46%, 82% 96%, 12% 100%); }
+    }
+    .ts-item:focus-visible { outline: none; }
+    .ts-item[aria-current="true"]::after {
+      content: ""; position: absolute; left: -1.05em; top: 50%; width: .7em; aspect-ratio: 1; translate: 0 -50%; z-index: 1;
+      background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+      filter: drop-shadow(3px 3px 0 var(--line));
+    }
+    .ts-msg { justify-self: end; max-width: 22rem; padding: .6rem .9rem; rotate: -2deg; background: #fff; color: var(--line); border: 3px solid var(--line); box-shadow: 6px 6px 0 var(--line); font-weight: 700; }
+    .ts-msg[hidden] { display: none; }
+    .ts-sound { position: absolute; right: clamp(1rem, 3vw, 2.5rem); top: clamp(1rem, 3vw, 2rem); z-index: 2; }
+    .ts-cut { position: fixed; inset: 0; z-index: 201; pointer-events: none; }
+    .ts-cut i { position: absolute; left: -10%; right: -10%; height: 40%; background: var(--line); }
+    .ts-cut i:nth-child(1) { top: -5%; rotate: -6deg; } .ts-cut i:nth-child(2) { top: 30%; rotate: -6deg; background: var(--hot); } .ts-cut i:nth-child(3) { top: 65%; rotate: -6deg; background: var(--baby); }
+    @media (max-width: 767.98px) {
+      .title-screen { grid-template-columns: 1fr; align-content: center; gap: 3rem; }
+      .ts-slab { clip-path: polygon(0 58%, 100% 46%, 100% 100%, 0 100%); }
+      .ts-slab2 { clip-path: polygon(0 55%, 100% 43%, 100% 46%, 0 58%); }
+      .ts-burst { left: 50%; top: 30%; }
+      .ts-rays { left: 50%; top: 30%; }
+      .ts-left { justify-items: center; }
+      .ts-menu { justify-items: center; padding-right: 0; }
+      .ts-item:nth-child(2) { margin-right: 0; }
+      .ts-msg { justify-self: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ts-rays, .ts-item[aria-current="true"]::before { animation: none; } }
+
+
+    /* Title screen extras: a ticker band, a giant outlined word, sparkles and stickers */
+    .ts-band {
+      position: absolute; left: -10%; right: -10%; top: 74%; z-index: 0; rotate: -9deg;
+      padding: .45rem 0; overflow: hidden; white-space: nowrap;
+      background: var(--baby); border-block: 4px solid var(--line); box-shadow: 0 8px 0 var(--line);
+      font: 400 clamp(1rem, .8rem + .8vw, 1.6rem)/1 var(--font-menu); text-transform: uppercase; letter-spacing: .06em; color: var(--line);
+    }
+    .ts-band span { display: inline-block; padding-right: 1.5rem; animation: ts-tick 26s linear infinite; }
+    @keyframes ts-tick { to { translate: -100% 0; } }
+    .ts-ghost {
+      position: absolute; right: -2%; top: 4%; z-index: 0; transform: skewX(-10deg);
+      font: 400 clamp(6rem, 3rem + 14vw, 17rem)/.85 var(--font-display); text-transform: uppercase;
+      color: transparent; -webkit-text-stroke: 2px rgb(255 255 255 / .16); pointer-events: none;
+    }
+    .ts-spark { position: absolute; left: var(--x); top: var(--y); z-index: 1; width: var(--s); filter: drop-shadow(3px 3px 0 var(--line)); animation: ts-twinkle var(--d, 2.4s) ease-in-out infinite alternate; }
+    @keyframes ts-twinkle { to { scale: .7; rotate: 25deg; } }
+    .ts-heart { position: absolute; left: 7%; top: 12%; z-index: 1; width: clamp(3rem, 5vw, 4.5rem); rotate: -14deg; filter: drop-shadow(4px 4px 0 var(--line)); }
+    .ts-bolt { position: absolute; left: 45%; top: 8%; z-index: 1; width: clamp(2.5rem, 4vw, 3.75rem); rotate: 14deg; filter: drop-shadow(4px 4px 0 var(--line)); }
+    .ts-tape {
+      position: absolute; left: 50%; top: -1.1rem; translate: -50% 0; z-index: 2; width: 7.5rem; height: 1.9rem; rotate: 4deg;
+      background: repeating-linear-gradient(45deg, rgb(124 200 255 / .9) 0 8px, rgb(255 255 255 / .9) 8px 16px);
+      border: 2px solid var(--line);
+    }
+    .ts-left { position: relative; }
+    @media (max-width: 767.98px) {
+      .ts-band { top: 86%; }
+      .ts-ghost { top: auto; bottom: 22%; right: -8%; }
+      .ts-bolt { left: auto; right: 8%; top: 14%; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ts-band span, .ts-spark { animation: none; } }
+
+    /* Sound toggle */
+    .snd {
+      display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; cursor: pointer;
+      background: #fff; color: var(--line); border: 2.5px solid var(--line); box-shadow: 3px 3px 0 var(--line);
+      transition: transform .12s var(--snap), background-color .15s;
+    }
+    .snd svg { width: 1.35rem; height: 1.35rem; }
+    .snd:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+    @media (hover: hover) and (pointer: fine) { .snd:hover { background: var(--baby); } }
+    .snd .snd-off { display: none; }
+    .snd[aria-pressed="false"] .snd-on { display: none; }
+    .snd[aria-pressed="false"] .snd-off { display: block; }
+    .snd[aria-pressed="false"] { background: #ffd9e8; }
+
+    /* Hobby detail card */
+    .hob-dialog { margin: auto; max-height: calc(100dvh - 3rem); padding: 1.25rem; border: 0; background: transparent; max-width: min(46rem, calc(100vw - 2rem)); width: 100%; overflow: visible; }
+    .hob-dialog::backdrop { background: repeating-linear-gradient(-45deg, rgb(255 79 154 / .2) 0 10px, transparent 10px 30px), rgb(11 8 18 / .62); }
+    .hob-d-card {
+      position: relative; rotate: -1.5deg;
+      filter: drop-shadow(3px 0 0 var(--line)) drop-shadow(-3px 0 0 var(--line)) drop-shadow(0 3px 0 var(--line)) drop-shadow(0 -3px 0 var(--line)) drop-shadow(9px 10px 0 var(--hot));
+    }
+    .hob-d-panel {
+      display: grid; grid-template-columns: minmax(0, 16rem) 1fr; gap: clamp(1rem, 3vw, 2rem); align-items: center;
+      padding: clamp(1.75rem, 3.5vw, 2.5rem) clamp(1.25rem, 3.5vw, 2.5rem);
+      background:
+        linear-gradient(112deg, var(--line) 0 33%, #fff 33% 34.5%, var(--hot) 34.5% 39%, transparent 39%),
+        repeating-linear-gradient(112deg, transparent 0 14px, rgb(255 79 154 / .12) 14px 16px),
+        #fff7fb;
+      clip-path: polygon(0 4%, 30% 0, 100% 3%, 97% 46%, 100% 100%, 64% 96%, 3% 100%, 1% 52%);
+    }
+    .hob-d-art { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; }
+    .hob-d-art::before {
+      content: ""; position: absolute; inset: -8% -10%; background: var(--hot);
+      clip-path: polygon(8% 4%, 96% 0, 88% 52%, 100% 98%, 4% 92%, 12% 48%);
+      rotate: 6deg;
+    }
+    .hob-d-art::after { content: none; }
+    .hob-d-art img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; border: 0; outline: 0; box-shadow: none;
+      clip-path: polygon(4% 0, 100% 6%, 94% 100%, 0 92%);
+      filter: drop-shadow(0 0 0 #fff); }
+    .hob-d-art { filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(8px 8px 0 var(--line)); rotate: -5deg; }
+    .hob-d-art.trio { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: .35rem; aspect-ratio: 4 / 5; }
+    .hob-d-art.trio img { clip-path: polygon(0 6%, 100% 0, 97% 100%, 3% 94%); }
+    .hob-d-art.trio img:nth-child(even) { clip-path: polygon(3% 0, 100% 8%, 100% 92%, 0 100%); }
+    .hob-d-kicker {
+      display: inline-block; padding: .25rem .7rem; rotate: -4deg;
+      background: var(--line); color: #fff; box-shadow: 3px 3px 0 var(--hot);
+      font: 400 .85rem/1 var(--font-menu); letter-spacing: .08em; text-transform: uppercase;
+      clip-path: polygon(0 8%, 100% 0, 96% 100%, 3% 92%);
+    }
+    .hob-d-title { display: block; margin-top: .9rem; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem); line-height: 1; }
+    .hob-d-title:not(.cut) {
+      display: inline-block; padding: .35rem .85rem .3rem; rotate: -3deg;
+      background: var(--hot); color: #fff; box-shadow: 5px 5px 0 var(--line);
+      font: 400 clamp(1.5rem, 1.1rem + 1.6vw, 2.3rem)/1.05 var(--font-menu); text-transform: uppercase;
+      clip-path: polygon(0 6%, 100% 0, 97% 100%, 2% 94%);
+    }
+    /* The story sits in a black dialogue box, like a game cut-in */
+    .hob-d-text {
+      position: relative; margin-top: 1.2rem; padding: 1.1rem 1.3rem 1.2rem;
+      background: var(--line); color: #fff;
+      clip-path: polygon(0 3%, 100% 0, 98% 94%, 100% 100%, 4% 97%, 1% 100%);
+      font-size: clamp(1rem, .95rem + .3vw, 1.12rem); line-height: 1.6;
+    }
+    .hob-d-text::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: .4rem; background: var(--hot);
+    }
+    .hob-d-body { filter: drop-shadow(6px 6px 0 var(--baby)); }
+    .hob-d-credit { margin-top: .6rem; font-size: .72rem; line-height: 1.35; color: #5f5773; }
+    .hob-d-credit:empty { display: none; }
+    .hob-d-text .w { display: inline-block; }
+    .hob-d-body { padding-right: 2.75rem; }
+    .hob-d-close {
+      position: absolute; right: 1rem; top: 1rem; z-index: 2; width: 3.1rem; height: 3.1rem; padding: 0;
+      background: none; border: 0; cursor: pointer; transition: transform .2s var(--pop);
+    }
+    .hob-d-close svg { width: 100%; height: 100%; overflow: visible; }
+    @media (hover: hover) and (pointer: fine) { .hob-d-close:hover { transform: scale(1.1); } }
+    .hob-d-close:active { transform: scale(.9); }
+    .hob-d-close:focus-visible { outline: 3px solid var(--baby); outline-offset: 2px; border-radius: 50%; }
+    @media (max-width: 639.98px) {
+      .hob-d-panel { grid-template-columns: 1fr; background: linear-gradient(170deg, var(--line) 0 9rem, var(--hot) 9rem 9.6rem, transparent 9.6rem), #fff7fb; }
+      .hob-d-art { width: 9.5rem; justify-self: center; }
+      .hob-d-body { padding-right: 0; }
+      .hob-d-close { right: .75rem; top: .75rem; width: 2.75rem; height: 2.75rem; }
+    }
+
+    /* Contact: an envelope, with the letter pulled half out of it */
+    .mail { position: relative; isolation: isolate; max-width: 62rem; margin-inline: auto; padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: 2.5rem; }
+    .mail { --fh: clamp(8rem, 18vw, 13rem); }
+    .env-shape {
+      position: absolute; left: -3%; width: 106%; top: calc(26% - var(--fh)); bottom: 0; z-index: 0;
+      filter: drop-shadow(1.75px 0 0 var(--line)) drop-shadow(-1.75px 0 0 var(--line)) drop-shadow(0 1.75px 0 var(--line)) drop-shadow(0 -1.75px 0 var(--line)) drop-shadow(8px 8px 0 var(--line));
+    }
+    .env-body { position: absolute; inset: 0; background: #ff9cc6; clip-path: polygon(0 var(--fh), 50% 0, 100% var(--fh), 100% 100%, 0 100%); }
+    .env-liner {
+      position: absolute; left: 3%; right: 3%; top: calc(var(--fh) * .14); bottom: calc((100% - var(--fh)) * .36);
+      background: repeating-linear-gradient(-45deg, rgb(255 79 154 / .35) 0 6px, transparent 6px 16px), #cfe8ff;
+      clip-path: polygon(0 calc(var(--fh) * .86), 50% 0, 100% calc(var(--fh) * .86), 100% 100%, 0 100%);
+    }
+    .env-pocket { overflow: visible; }
+    .env-front::before {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: repeating-linear-gradient(45deg, rgb(11 8 18 / .22) 0 1.2px, transparent 1.2px 7px);
+      -webkit-mask-image: linear-gradient(to top right, #000, transparent 30%), linear-gradient(to top left, #000, transparent 30%);
+              mask-image: linear-gradient(to top right, #000, transparent 30%), linear-gradient(to top left, #000, transparent 30%);
+    }
+    .env-seal, .par-avion, .env-tape { z-index: 2; }
+    /* The envelope waits until the letter is built, then pops in around it */
+    .env-shape, .env-front { transition: opacity .35s var(--snap), translate .45s cubic-bezier(.34, 1.4, .64, 1); }
+    .js-build .mail:has(.letter:not(.is-built)) :is(.env-shape, .env-front) { opacity: 0; translate: 0 24px; transition: none; }
+    .letter {
+      position: relative; z-index: 1; margin-inline: 3%;
+      background:
+        linear-gradient(90deg, transparent 2.6rem, rgb(255 79 154 / .45) 2.6rem calc(2.6rem + 2px), transparent 0),
+        repeating-linear-gradient(transparent 0 2.1rem, rgb(124 200 255 / .45) 2.1rem calc(2.1rem + 1.5px)),
+        #fffdf8;
+      border: 3px solid var(--line); border-radius: 4px;
+      box-shadow: 8px 8px 0 var(--line), 15px 15px 0 var(--baby);
+      rotate: -4deg;
+      padding-bottom: clamp(8rem, 14vw, 10.5rem);
+    }
+    .letter-col { padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1.5rem, 3.5vw, 2.75rem) 0 clamp(3.5rem, 5vw, 4rem); }
+    .letter-date { font: 400 1.2rem/1 var(--font-menu); color: var(--hot); text-transform: uppercase; letter-spacing: .05em; margin-bottom: .9rem; rotate: -2deg; }
+    .letter-title { text-shadow: .05em .05em 0 var(--hot); }
+    .mail { rotate: 1.5deg; }
+    .l-tape {
+      position: absolute; z-index: 3; width: clamp(6rem, 12vw, 9rem); height: 2rem; border: 2px solid var(--line);
+      background: repeating-linear-gradient(45deg, rgb(255 79 154 / .85) 0 9px, rgb(255 255 255 / .85) 9px 18px);
+    }
+    .l-tape-a { left: -1.5rem; top: .9rem; rotate: -38deg; }
+    .l-tape-b { right: -1.5rem; top: .9rem; rotate: 36deg; background: repeating-linear-gradient(45deg, rgb(124 200 255 / .9) 0 9px, rgb(255 255 255 / .85) 9px 18px); }
+    .l-burst { position: absolute; right: clamp(1rem, 6vw, 4.5rem); top: clamp(1.5rem, 4vw, 3rem); z-index: 3; width: clamp(6.5rem, 12vw, 9.5rem); rotate: 12deg; filter: drop-shadow(4px 4px 0 var(--line)); }
+    .l-burst text { font: 400 15px var(--font-display); text-transform: uppercase; }
+    .l-scribble { display: block; width: min(22rem, 80%); height: 1.1rem; margin-top: .35rem; }
+    .l-heart { display: inline-block; width: 1.6rem; vertical-align: -.35rem; margin-left: .4rem; rotate: 12deg; filter: drop-shadow(2px 2px 0 var(--line)); }
+    .letter .btn-primary { font-size: clamp(1.05rem, .95rem + .4vw, 1.3rem); padding: .85rem 1.6rem; rotate: -3deg; box-shadow: 5px 5px 0 var(--line), 9px 9px 0 var(--baby); }
+    .letter-sign { font-size: 1.35rem; }
+    @media (max-width: 767.98px) {
+      .mail { rotate: .5deg; }
+      .letter { rotate: -2deg; }
+      .l-burst { top: auto; bottom: clamp(9rem, 30vw, 11rem); right: .75rem; width: 5.5rem; }
+      .l-tape-a { left: -1rem; } .l-tape-b { right: -1rem; }
+    }
+    .letter-sign { margin-top: 1.5rem; font-size: 1.15rem; color: var(--dusk); rotate: -3deg; }
+    .env-front { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(9rem, 15vw, 11.5rem); z-index: 2; filter: drop-shadow(8px 8px 0 var(--hot)); }
+    .env-pocket { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .env-seal {
+      position: absolute; left: 50%; top: 46%; translate: -50% -50%;
+      display: grid; place-items: center; width: clamp(3.25rem, 6vw, 4.25rem); aspect-ratio: 1;
+      background: var(--hot); border: 3px solid var(--line); border-radius: 50%;
+      box-shadow: 3px 3px 0 var(--line);
+    }
+    .env-seal svg { width: 62%; }
+    .par-avion {
+      position: absolute; left: 6%; bottom: 3.6rem;
+      display: inline-flex; gap: .5rem; align-items: center; padding: .25rem .6rem;
+      border: 2.5px solid #3b6fd8; color: #3b6fd8; background: #fff; rotate: -3deg;
+      font: 400 .85rem/1.1 var(--font-menu); letter-spacing: .08em; text-transform: uppercase;
+    }
+    .par-avion span { padding-left: .5rem; border-left: 2px solid #3b6fd8; color: var(--hot); }
+    .env-stamps { position: absolute; right: 5%; bottom: 3.4rem; display: flex; align-items: center; gap: .5rem; }
+    .env-stamps .postmark { width: clamp(4rem, 6vw, 5.25rem); rotate: -10deg; opacity: .8; }
+    .env-stamps .stamp { width: clamp(3.75rem, 5.5vw, 5rem); rotate: 5deg; filter: drop-shadow(3px 3px 0 var(--line)); }
+    .env-tape { left: -1%; right: -1%; bottom: .5rem; top: auto; rotate: -1.5deg; font-size: 1.05rem; padding: .5rem 0; border-block-width: 10px; box-shadow: 0 5px 0 rgb(11 8 18 / .35); }
+    .post-label {
+      display: inline-block; margin-bottom: .45rem; padding: .2rem .6rem .15rem;
+      background: var(--line); color: #fff; box-shadow: 3px 3px 0 var(--baby);
+      font: 400 1rem/1.1 var(--font-menu); letter-spacing: .06em; text-transform: uppercase;
+      rotate: -2deg; clip-path: polygon(0 0, 100% 0, 96% 100%, 3% 100%);
+    }
+    @media (max-width: 767.98px) {
+      .par-avion { display: none; }
+      .env-stamps { right: 4%; bottom: 3.2rem; }
+      .env-stamps .postmark { display: none; }
+      .letter-col + .letter-col { padding-top: 1.75rem; }
+    }
+
+    /* Comic landing word that pops when a card slams down */
+    .pow { position: absolute; top: 0; left: 0; z-index: 58; pointer-events: none; display: grid; width: 7.5rem; aspect-ratio: 1; }
+    .pow svg, .pow b { grid-area: 1 / 1; }
+    .pow svg { width: 100%; height: 100%; filter: drop-shadow(3px 3px 0 var(--line)); }
+    .pow b {
+      place-self: center; font: 400 1.35rem/1 var(--font-display); color: #fff; letter-spacing: .02em;
+      -webkit-text-stroke: 5px var(--line); paint-order: stroke fill; rotate: -8deg;
+    }
+    .pow { animation: pow .75s var(--pop) forwards; }
+    @keyframes pow {
+      from { scale: .3; rotate: -30deg; opacity: 1; }
+      35%  { scale: 1.12; rotate: 6deg; }
+      50%  { scale: 1; rotate: 0deg; }
+      80%  { opacity: 1; }
+      to   { scale: .9; opacity: 0; translate: 0 -10px; }
+    }
+    @keyframes shake {
+      20% { translate: -4px 2px; } 40% { translate: 3px -2px; } 60% { translate: -2px 1px; } 80% { translate: 1px 0; }
+    }
+
+    /* Page change: a Persona-style slash of black, pink and blue sweeps across */
+    /* Page change: an iris bursts from the click, letters pop, then it closes onto the new page */
+    .wipe { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+    .wipe i { position: absolute; inset: 0; clip-path: circle(0 at var(--x) var(--y)); will-change: clip-path; }
+    .wipe i:nth-child(1) { background: var(--baby); }
+    .wipe i:nth-child(2) { background: var(--hot); }
+    .wipe i:nth-child(3) {
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 50%, transparent 0 30%, rgb(255 79 154 / .25) 30% 31%, transparent 31%),
+        repeating-conic-gradient(from 0deg at 50% 50%, var(--line) 0 9deg, #2a1830 9deg 18deg);
+    }
+    .wipe b { font: 400 clamp(3.5rem, 2rem + 8vw, 9rem)/1 var(--font-display); color: #fff; text-transform: uppercase; rotate: -6deg; }
+    .wipe .spark { position: absolute; left: var(--x); top: var(--y); width: 2.2rem; height: 2.2rem; margin: -1.1rem; }
+
+    .next-wrap { margin-top: clamp(6rem, 12vw, 10rem); margin-right: calc(50% - 50vw + clamp(1rem, 3vw, 2.5rem)); margin-bottom: -1.5rem; }
+    /* "To be continued" arrow to the next page */
+    .next-up {
+      position: relative; isolation: isolate;
+      display: inline-flex; flex-direction: column; align-items: flex-start;
+      padding: 1.1rem 5.5rem 1.3rem 1.8rem;
+      color: var(--line);
+      rotate: -2deg;
+      filter: drop-shadow(7px 7px 0 var(--baby));
+      transition: translate .16s var(--snap);
+    }
+    .next-up > svg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; }
+    .next-up small { display: inline-block; padding: .2rem .55rem; rotate: -3deg; background: #fff; color: var(--line); border: 2px solid var(--line); font: 400 .8rem/1 var(--font-menu); text-transform: uppercase; letter-spacing: .08em; }
+    .next-up strong.cut { margin-top: .6rem; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.8rem); line-height: 1; }
+    .next-up strong { margin-top: .25rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1; text-transform: uppercase; }
+    @media (hover: hover) and (pointer: fine) { .next-up:hover { translate: 6px 0; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .next-up { animation: nudge 2.6s var(--snap) infinite; }
+      .next-up:hover { animation: none; }
+    }
+    @keyframes nudge { 0%, 70%, 100% { translate: 0 0; } 80% { translate: 10px 0; } 88% { translate: 2px 0; } }
+    .doodle { will-change: transform; }
+    /* Small stars across the page that pop in and out */
+    .twinkle { position: absolute; width: var(--s); height: var(--s); overflow: visible; }
+    @media (prefers-reduced-motion: no-preference) {
+      .twinkle { animation: twinkle var(--d) ease-in-out var(--dl) infinite; }
+    }
+    @keyframes twinkle {
+      0%, 100% { scale: .5; rotate: 0deg; opacity: .45; }
+      45%      { scale: 1.2; rotate: 30deg; opacity: 1; }
+      60%      { scale: .95; }
+    }
+    .next-up:active { translate: 3px 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .track { animation: none; }
+      .page:not([hidden]) { animation: page-fade .2s ease; }
+      @keyframes page-fade { from { opacity: 0; } }
+      #nav-list { transition: opacity .18s ease; }
+      .note, .tech-card, .btn { transition: none; }
+    }
+  </style>
+
+  <style type="text/tailwindcss">
+    @theme inline {
+      --color-ink: var(--ink);
+      --color-dusk: var(--dusk);
+      --color-berry: var(--berry);
+      --color-pink: var(--pink);
+      --color-lilac: var(--lilac);
+      --color-sky: var(--sky);
+      --color-bubblegum: var(--bubblegum);
+      --color-periwinkle: var(--periwinkle);
+      --color-wire: var(--wire);
+      --font-display: var(--font-display);
+      --font-sans: var(--font-body);
+      --font-hand: var(--font-hand);
+      --color-line: var(--line);
+      --color-hot: var(--hot);
+      --color-baby: var(--baby);
+
+      /* Fluid type scale */
+      --text-hero: clamp(3.5rem, 1rem + 9vw, 7.5rem);
+      --text-hero--line-height: .98;
+      --text-h1: clamp(2.6rem, 1.7rem + 3.6vw, 4.5rem);
+      --text-h1--line-height: 1;
+      --text-h2: clamp(1.7rem, 1.35rem + 1.5vw, 2.4rem);
+      --text-h2--line-height: 1.1;
+      --text-h3: clamp(1.15rem, 1.08rem + .35vw, 1.35rem);
+      --text-h3--line-height: 1.3;
+      --text-lede: clamp(1.125rem, 1.03rem + .4vw, 1.35rem);
+      --text-lede--line-height: 1.6;
+      --text-body: clamp(1rem, .97rem + .12vw, 1.0625rem);
+      --text-body--line-height: 1.75;
+      --text-small: clamp(.875rem, .85rem + .1vw, .9375rem);
+      --text-small--line-height: 1.55;
+
+      /* Fluid spacing */
+      --spacing-gutter: clamp(1.25rem, .6rem + 3.5vw, 4rem);
+      --spacing-page: clamp(3rem, 1.8rem + 5vw, 6rem);
+      --spacing-stack: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+      --spacing-pad: clamp(1.25rem, .8rem + 2.2vw, 2.75rem);
+    }
+  </style>
+</head>
+<body class="font-sans text-body text-ink antialiased">
+  <div id="title-screen" class="title-screen" role="dialog" aria-modal="true" aria-labelledby="ts-logo" hidden>
+    <div class="ts-rays" aria-hidden="true"></div>
+    <div class="ts-slab" aria-hidden="true"></div>
+    <div class="ts-slab2" aria-hidden="true"></div>
+    <svg class="ts-burst" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M0-96 17-46 64-74 47-25 96-14 52 9 82 52 33 43 30 94 0 56-30 94-33 43-82 52-52 9-96-14-47-25-64-74-17-46Z" fill="#fff" stroke="#0b0812" stroke-width="5" stroke-linejoin="round"/></svg>
+
+    <span class="ts-ghost" aria-hidden="true">Start</span>
+    <div class="ts-band" aria-hidden="true"><span>Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★</span><span>Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★ Websites ★ Video edits ★ PC builds ★ 3D renders ★ Roblox games ★</span></div>
+    <svg class="ts-spark" style="--x:14%;--y:70%;--s:2.2rem;--d:2.1s" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C1.4-1.4 1.4-1.4 11 0 1.4 1.4 1.4 1.4 0 11-1.4 1.4-1.4 1.4-11 0-1.4-1.4-1.4-1.4 0-11Z" fill="#fff" stroke="#0b0812" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="ts-spark" style="--x:38%;--y:22%;--s:1.6rem;--d:2.8s" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C1.4-1.4 1.4-1.4 11 0 1.4 1.4 1.4 1.4 0 11-1.4 1.4-1.4 1.4-11 0-1.4-1.4-1.4-1.4 0-11Z" fill="#7cc8ff" stroke="#0b0812" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="ts-spark" style="--x:58%;--y:58%;--s:2.6rem;--d:2.4s" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C1.4-1.4 1.4-1.4 11 0 1.4 1.4 1.4 1.4 0 11-1.4 1.4-1.4 1.4-11 0-1.4-1.4-1.4-1.4 0-11Z" fill="#ff4f9a" stroke="#0b0812" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="ts-spark" style="--x:88%;--y:22%;--s:1.8rem;--d:3s" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C1.4-1.4 1.4-1.4 11 0 1.4 1.4 1.4 1.4 0 11-1.4 1.4-1.4 1.4-11 0-1.4-1.4-1.4-1.4 0-11Z" fill="#fff" stroke="#0b0812" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="ts-spark" style="--x:72%;--y:86%;--s:1.5rem;--d:2.2s" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C1.4-1.4 1.4-1.4 11 0 1.4 1.4 1.4 1.4 0 11-1.4 1.4-1.4 1.4-11 0-1.4-1.4-1.4-1.4 0-11Z" fill="#7cc8ff" stroke="#0b0812" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="ts-spark" style="--x:28%;--y:90%;--s:1.4rem;--d:2.6s" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C1.4-1.4 1.4-1.4 11 0 1.4 1.4 1.4 1.4 0 11-1.4 1.4-1.4 1.4-11 0-1.4-1.4-1.4-1.4 0-11Z" fill="#fff" stroke="#0b0812" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="ts-heart" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35C8 26 3 19 3 13 3 8 7 4 12 4c3.6 0 6.3 2 8 4.8C21.7 6 24.4 4 28 4c5 0 9 4 9 9 0 6-5 13-17 22Z" fill="#fff" stroke="#0b0812" stroke-width="2.6" stroke-linejoin="round"/></svg>
+    <svg class="ts-bolt" viewBox="0 0 30 44" aria-hidden="true"><path d="M18 2 3 25h10l-3 17 17-25H16Z" fill="#ffe066" stroke="#0b0812" stroke-width="2.6" stroke-linejoin="round"/></svg>
+    <div class="ts-left">
+      <i class="ts-tape" aria-hidden="true"></i>
+      <h2 id="ts-logo" class="ts-logo font-display" data-cut>Mochiii</h2>
+      <p class="ts-sub">Digital design portfolio</p>
+    </div>
+    <div>
+      <ul class="ts-menu" role="menu" aria-label="Start menu">
+        <li role="none"><button type="button" class="ts-item" role="menuitem" data-ts="continue" aria-current="true"><span>Continue</span></button></li>
+        <li role="none"><button type="button" class="ts-item" role="menuitem" data-ts="exit"><span>Exit</span></button></li>
+      </ul>
+      <p class="ts-msg" aria-live="polite" hidden></p>
+    </div>
+    <button type="button" class="snd ts-sound" aria-pressed="true" aria-label="Sound"><svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#ff4f9a" stroke="#0b0812" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9c1 .8 1.5 1.8 1.5 3s-.5 2.2-1.5 3M18 6.5c1.8 1.4 2.8 3.3 2.8 5.5s-1 4.1-2.8 5.5" fill="none" stroke="#0b0812" stroke-width="2" stroke-linecap="round"/></svg><svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#7cc8ff" stroke="#0b0812" stroke-width="2" stroke-linejoin="round"/><path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="#0b0812" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <a href="#content" id="skip" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-bubblegum focus:px-5 focus:py-2 focus:font-medium">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  </svg>
+
+  <div class="scene" aria-hidden="true">
+    <svg class="shards" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polygon points="66,11 100,7 100,54 86,40" fill="#0b0812"/>
+      <polygon points="63,11 66,11 100,58 100,62" fill="#ff4f9a"/>
+      <polygon points="88,7 100,6 100,24" fill="#fff"/>
+      <polygon points="0,60 30,79 37,100 0,100" fill="#0b0812"/>
+      <polygon points="0,55 0,59 33,100 29,100" fill="#7cc8ff"/>
+      <polygon points="0,84 12,100 0,100" fill="#ff4f9a"/>
+      <polygon points="30,0 36,0 20,52 16,52" fill="#fff" fill-opacity=".7"/>
+    </svg>
+    <svg class="p5-star" style="--s:clamp(7rem,13vw,12rem);right:3%;top:20%;--r:14deg" viewBox="-12 -12 24 24"><path d="M0-11 3.2-3.6 11-3.4 4.8 1.6 7 9.4 0 4.8-7 9.4-4.8 1.6-11-3.4-3.2-3.6Z" fill="#ff4f9a" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    <svg class="p5-star" style="--s:clamp(5rem,9vw,8rem);left:2%;bottom:6%;--r:-12deg" viewBox="-12 -12 24 24"><path d="M0-11 3.2-3.6 11-3.4 4.8 1.6 7 9.4 0 4.8-7 9.4-4.8 1.6-11-3.4-3.2-3.6Z" fill="#7cc8ff" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    <svg class="doodle" style="--s:8.5rem;--r:-14deg;left:-1.5rem;top:24%" viewBox="0 0 100 100"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#ff4f9a" stroke="#0b0812" stroke-width="5" stroke-linejoin="round"/></svg>
+    <svg class="doodle big-only" style="--s:7rem;--r:12deg;right:1.5%;top:52%" viewBox="0 0 100 100"><path d="M50 88C20 66 6 50 6 32 6 18 17 8 30 8c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 18-14 34-44 56Z" fill="#fff" stroke="#0b0812" stroke-width="5" stroke-linejoin="round"/></svg>
+    <svg class="doodle" style="--s:6.5rem;--r:8deg;left:4%;bottom:9%" viewBox="-12 -12 24 24"><path d="M0-11C1.5-1.5 1.5-1.5 11 0 1.5 1.5 1.5 1.5 0 11-1.5 1.5-1.5 1.5-11 0-1.5-1.5-1.5-1.5 0-11Z" fill="#7cc8ff" stroke="#0b0812" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    <svg class="doodle big-only" style="--s:5.5rem;--r:18deg;right:4%;top:16%" viewBox="0 0 100 100"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#d9ccff" stroke="#0b0812" stroke-width="5" stroke-linejoin="round"/></svg>
+    <svg class="doodle big-only" style="--s:4.5rem;--r:-10deg;right:9%;bottom:7%" viewBox="-12 -12 24 24"><path d="M0-11C1.5-1.5 1.5-1.5 11 0 1.5 1.5 1.5 1.5 0 11-1.5 1.5-1.5 1.5-11 0-1.5-1.5-1.5-1.5 0-11Z" fill="#ff4f9a" stroke="#0b0812" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    <svg class="doodle" style="--s:5.25rem;--r:10deg;right:2.5%;top:31%" viewBox="0 0 100 100"><path d="M58 4 18 56h26L36 96l46-56H56Z" fill="#ffe27a" stroke="#0b0812" stroke-width="5" stroke-linejoin="round"/></svg>
+    <svg class="doodle big-only" style="--s:4.25rem;--r:-12deg;left:2.5%;top:55%" viewBox="0 0 100 100"><path d="M28 14h44l20 26-42 50L8 40Z" fill="#a9e8dc" stroke="#0b0812" stroke-width="5" stroke-linejoin="round"/><path d="M8 40h84M36 14l-6 26 20 50 20-50-6-26" fill="none" stroke="#0b0812" stroke-width="3.5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div id="agents" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="relative z-50 mx-auto flex w-full max-w-[80rem] items-center justify-between gap-6 px-gutter pt-[clamp(1rem,2vw,1.75rem)]">
+    <a href="#home" class="menu-type text-[clamp(1.35rem,1.1rem+.8vw,1.75rem)] leading-none [text-shadow:2px_2px_0_var(--hot)] text-ink">Mochiii</a>
+
+    <nav aria-label="Pages">
+      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" class="menu-type flex items-center gap-2 border-[2.5px] border-line bg-white px-4 py-2 text-small shadow-[3px_3px_0_var(--hot)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none md:hidden">
+        <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+        Menu
+      </button>
+      <ul id="nav-list" class="max-md:absolute max-md:top-[calc(100%+.5rem)] max-md:right-gutter max-md:hidden max-md:min-w-[12rem] max-md:flex-col max-md:items-stretch max-md:border-[3px] max-md:border-line max-md:bg-white max-md:p-2 max-md:shadow-[5px_5px_0_var(--hot)] menu-type flex items-center gap-1.5 text-[clamp(1rem,.85rem+.4vw,1.2rem)]">
+        <li><a data-nav="home" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="#home">About me</a></li>
+        <li><a data-nav="stack" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="#stack">Stack</a></li>
+        <li><a data-nav="experience" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="#experience">Experience</a></li>
+        <li><a data-nav="projects" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="#projects">Projects</a></li>
+        <li><a data-nav="contact" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content" class="mx-auto w-full max-w-[80rem] flex-1 px-gutter">
+
+    <!-- ===== ABOUT ME (landing page) ===== -->
+    <section data-page="home" class="page pt-[clamp(2.5rem,7vw,6rem)] pb-page" aria-labelledby="home-title">
+      <div class="grid items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-14 lg:grid-cols-[1.05fr_1fr]">
+        <div>
+          <p data-build class="speech">Hi, I'm Mochiii</p>
+          <h1 id="home-title" tabindex="-1" data-build class="max-w-[14ch] font-display text-hero font-normal">About me</h1>
+          <p data-build class="caption mt-[clamp(2.25rem,3.5vw,3rem)] max-w-[40ch] text-lede"><span class="cap-hatch" aria-hidden="true"></span>
+            <strong class="cap-tag">IT Student specializing in Digital Design</strong>
+            I design and build websites, edit videos, and put together
+            and repair computers, from the first sketch to the final boot.
+          </p>
+        </div>
+
+        <div data-build class="note note-lg mx-auto w-full max-w-[34rem] p-pad" style="--r:2deg;--tape:#a9d2ff">
+          <svg class="tail" viewBox="0 0 34 30" aria-hidden="true"><polygon points="34,0 0,15 34,30" fill="#fff"/><path d="M34 1.5 2 15l32 13.5" fill="none" stroke="#0b0812" stroke-width="3.5" stroke-linejoin="round"/></svg>
+          <p class="max-w-[20ch] font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.4rem)] leading-[1.1]">I like knowing how things work from the parts up.</p>
+          <p class="mt-4 text-dusk">
+            That goes for a desktop on my workbench and a web page in my editor.
+            On the hardware side, I pick compatible components, assemble custom
+            desktops, and troubleshoot until a machine boots clean. On screen,
+            I design and build websites and edit video. I'm currently studying
+            BS Information Technology at Aurora State College of Technology.
+            I'm an ENFP with ADHD, so I get curious about a lot of things at once, and that's how I ended up doing all of the above.
+          </p>
+        </div>
+      </div>
+
+      <div data-build class="tickers" aria-hidden="true">
+        <div class="band band-a"><div class="track"><span>IT student</span><span>Digital design</span><span>PC builds</span><span>Video edits</span><span>3D renders</span><span>Roblox games</span><span>Websites</span><span>IT student</span><span>Digital design</span><span>PC builds</span><span>Video edits</span><span>3D renders</span><span>Roblox games</span><span>Websites</span></div></div>
+        <div class="band band-b"><div class="track"><span>Pastel pink and blue</span><span>My Melody</span><span>Cinnamoroll</span><span>Model kits</span><span>Toku shows</span><span>Gaming</span><span>Naps</span><span>Snacks</span><span>Pastel pink and blue</span><span>My Melody</span><span>Cinnamoroll</span><span>Model kits</span><span>Toku shows</span><span>Gaming</span><span>Naps</span><span>Snacks</span></div></div>
+      </div>
+
+      <h2 data-build class="mt-[clamp(3rem,6vw,4.5rem)] font-display text-h1 font-normal">Things I'm into</h2>
+      <!-- Hobby photos from Unsplash (unsplash.com/license): free to use, no credit required -->
+      <ul class="hobbies mt-12 grid grid-cols-2 gap-x-[clamp(1rem,2.5vw,2rem)] gap-y-[clamp(1.75rem,3vw,2.5rem)] lg:grid-cols-3">
+        <li data-build class="note hobby" style="--tint:#ffd6e8">
+          <button type="button" class="hob" data-hobby="pc" aria-haspopup="dialog">
+            <span class="hob-art"><img src="https://images.unsplash.com/photo-1788525318608-1eb7b3d7e2a6?w=640&q=75&auto=format&fit=crop" alt="Pink PC case with its parts showing" width="640" height="480" loading="lazy"></span>
+            <h3 class="hob-name">PCs</h3>
+            <p class="hob-line">Parts, builds and upgrades</p>
+            <span class="hob-more" aria-hidden="true">Read more</span>
+          </button>
+        </li>
+        <li data-build class="note hobby" style="--tint:#cfe8ff">
+          <button type="button" class="hob" data-hobby="kits" aria-haspopup="dialog">
+            <span class="hob-art"><img src="https://images.unsplash.com/photo-1626450429795-a3ba2964ef7f?w=640&q=75&auto=format&fit=crop" alt="A built Wing Gundam model kit in red, blue and white" width="640" height="480" loading="lazy"></span>
+            <h3 class="hob-name">Building model kits</h3>
+            <p class="hob-line">Snip, snap, repeat</p>
+            <span class="hob-more" aria-hidden="true">Read more</span>
+          </button>
+        </li>
+        <li data-build class="note hobby" style="--tint:#e6defd">
+          <button type="button" class="hob" data-hobby="toku" aria-haspopup="dialog">
+            <span class="hob-art trio" data-credit="Photos: Ultraman figures by an Unsplash contributor; Kamen Rider 1 by Fuyoh! and Super Sentai figures by Delvise Ngeaw on Flickr, CC BY 2.0"><img src="https://images.unsplash.com/photo-1795000440203-0c3e7017fd34?w=400&q=75&auto=format&fit=crop" alt="Ultraman action figures saluting in a row" width="640" height="480" loading="lazy"><img src="https://live.staticflickr.com/2355/2510857921_2029322a16.jpg" alt="Kamen Rider 1 action figure mid-kick" width="376" height="500" loading="lazy"><img src="https://live.staticflickr.com/7409/9397322665_cbf5949a3c_b.jpg" alt="A big group of Super Sentai figures in team colors" width="1024" height="434" loading="lazy"></span>
+            <h3 class="hob-name">Toku shows</h3>
+            <p class="hob-line">The heroes I grew up with</p>
+            <span class="hob-more" aria-hidden="true">Read more</span>
+          </button>
+        </li>
+        <li data-build class="note hobby" style="--tint:#ffe8cc">
+          <button type="button" class="hob" data-hobby="music" aria-haspopup="dialog">
+            <span class="hob-art"><img src="https://images.unsplash.com/photo-1613040809024-b4ef7ba99bc3?w=640&q=75&auto=format&fit=crop" alt="Pink and white headphones" width="640" height="480" loading="lazy"></span>
+            <h3 class="hob-name">Music</h3>
+            <p class="hob-line">If the melody hits, it stays</p>
+            <span class="hob-more" aria-hidden="true">Read more</span>
+          </button>
+        </li>
+        <li data-build class="note hobby" style="--tint:#d7f2dc">
+          <button type="button" class="hob" data-hobby="gaming" aria-haspopup="dialog">
+            <span class="hob-art"><img src="https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?w=640&q=75&auto=format&fit=crop" alt="A gaming desk glowing pink and purple with a neon sign" width="640" height="480" loading="lazy"></span>
+            <h3 class="hob-name">Gaming</h3>
+            <p class="hob-line">Discord calls, late nights</p>
+            <span class="hob-more" aria-hidden="true">Read more</span>
+          </button>
+        </li>
+        <li data-build class="note hobby" style="--tint:#d6ecff">
+          <button type="button" class="hob" data-hobby="pastel" aria-haspopup="dialog">
+            <span class="hob-art"><img src="https://images.unsplash.com/photo-1567095716798-1d95d8f4c479?w=640&q=75&auto=format&fit=crop" alt="Pink and blue bubbles" width="640" height="480" loading="lazy"></span>
+            <h3 class="hob-name">Pastel pink and blue</h3>
+            <p class="hob-line">Soft on the eyes</p>
+            <span class="hob-more" aria-hidden="true">Read more</span>
+          </button>
+        </li>
+        <li data-build class="note hobby" style="--tint:#ffe1ef">
+          <button type="button" class="hob" data-hobby="sanrio" aria-haspopup="dialog">
+            <span class="hob-art"><img src="https://images.unsplash.com/photo-1753079258771-f042efb7be4d?w=640&q=75&auto=format&fit=crop" alt="A Cinnamoroll plush held up outdoors" width="640" height="480" loading="lazy"></span>
+            <h3 class="hob-name">Sanrio</h3>
+            <p class="hob-line">Cinnamoroll and My Melody</p>
+            <span class="hob-more" aria-hidden="true">Read more</span>
+          </button>
+        </li>
+        <li data-build class="note hobby" style="--tint:#e3e0fb">
+          <button type="button" class="hob" data-hobby="sleep" aria-haspopup="dialog">
+            <span class="hob-art"><img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=640&q=75&auto=format&fit=crop" alt="A white cat asleep under a blanket" width="640" height="480" loading="lazy"></span>
+            <h3 class="hob-name">Sleeping</h3>
+            <p class="hob-line">Night owl, pro napper</p>
+            <span class="hob-more" aria-hidden="true">Read more</span>
+          </button>
+        </li>
+        <li data-build class="note hobby" style="--tint:#fff1c9">
+          <button type="button" class="hob" data-hobby="eat" aria-haspopup="dialog">
+            <span class="hob-art"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=640&q=75&auto=format&fit=crop" alt="A bowl of ramen with egg" width="640" height="480" loading="lazy"></span>
+            <h3 class="hob-name">Eating</h3>
+            <p class="hob-line">Stress relief, served hot</p>
+            <span class="hob-more" aria-hidden="true">Read more</span>
+          </button>
+        </li>
+      </ul>
+      <div class="next-wrap flex justify-end">
+        <a data-build href="#stack" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-1)"/><defs><pattern id="nx-hatch-1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Stack</strong></a>
+      </div>
+    </section>
+
+    <!-- ===== STACK ===== -->
+    <section data-page="stack" data-speed="1.5" hidden class="page pt-page pb-page" aria-labelledby="stack-title">
+      <h1 id="stack-title" tabindex="-1" data-build class="font-display text-h1 font-normal">Stack</h1>
+      <p data-build class="page-sub">The languages, frameworks and tools I work with. <span>Hover or tap a card to learn what it is</span></p>
+
+      <h2 data-build class="mt-[clamp(2.5rem,5vw,3.5rem)] menu-type text-[1.15rem] text-berry">Front end</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2rem)] gap-y-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <li data-build data-agent="HTML" class="tech-card" tabindex="0"><span class="logo" style="--tint:#ffb59a"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">HTML</b><span class="text-small text-dusk">Markup</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>The structure of every web page: headings, text, links and images</span></li>
+        <li data-build data-agent="CSS" class="tech-card" tabindex="0"><span class="logo" style="--tint:#9cc3ff"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">CSS</b><span class="text-small text-dusk">Styling</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Styles the page: colors, fonts, spacing and layouts</span></li>
+        <li data-build data-agent="JavaScript" class="tech-card" tabindex="0"><span class="logo" style="--tint:#ffe58a"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">JavaScript</b><span class="text-small text-dusk">Language</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Makes pages interactive, like menus, animations and forms</span></li>
+        <li data-build data-agent="TypeScript" class="tech-card" tabindex="0"><span class="logo" style="--tint:#9db8ff"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">TypeScript</b><span class="text-small text-dusk">Typed JavaScript</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>JavaScript with types, so mistakes show up before the code runs</span></li>
+        <li data-build data-agent="React" class="tech-card" tabindex="0"><span class="logo" style="--tint:#9ee7f5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">React</b><span class="text-small text-dusk">UI library</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>A library for building interfaces out of small reusable components</span></li>
+        <li data-build data-agent="Bootstrap" class="tech-card" tabindex="0"><span class="logo" style="--tint:#c9b3ff"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/bootstrap/bootstrap-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">Bootstrap</b><span class="text-small text-dusk">CSS framework</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Ready-made CSS components and a grid for quick responsive layouts</span></li>
+        <li data-build data-agent="Tailwind" class="tech-card" tabindex="0"><span class="logo" style="--tint:#9debf0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">Tailwind CSS</b><span class="text-small text-dusk">CSS framework</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Tiny utility classes you combine right in the HTML. This site is styled with it</span></li>
+      </ul>
+
+      <h2 data-build class="mt-10 menu-type text-[1.15rem] text-berry">Back end</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2rem)] gap-y-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <li data-build data-agent="PHP" class="tech-card" tabindex="0"><span class="logo" style="--tint:#b8bef5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">PHP</b><span class="text-small text-dusk">Language</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>A server-side language that builds pages before they reach the browser</span></li>
+        <li data-build data-agent="Laravel" class="tech-card" tabindex="0"><span class="logo" style="--tint:#ffaaa5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/laravel/laravel-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">Laravel</b><span class="text-small text-dusk">PHP framework</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>A PHP framework for web apps, with routing, databases and logins built in</span></li>
+        <li data-build data-agent="Node.js" class="tech-card" tabindex="0"><span class="logo" style="--tint:#b5e6a1"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original-wordmark.svg" alt="" width="27" height="27"></span><span><b class="font-medium">Node.js</b><span class="text-small text-dusk">JavaScript runtime</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Runs JavaScript on the server, for APIs, tools and real-time apps</span></li>
+        <li data-build data-agent="Java" class="tech-card" tabindex="0"><span class="logo" style="--tint:#ffc79a"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">Java</b><span class="text-small text-dusk">Language</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>A general-purpose language used for desktop apps, Android and big systems</span></li>
+        <li data-build data-agent="SQL" class="tech-card" tabindex="0"><span class="logo" style="--tint:#a8d8f0"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a63e0' stroke-width='2' stroke-linecap='round'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/%3E%3C/svg%3E" alt="" width="27" height="27"></span><span><b class="font-medium">SQL</b><span class="text-small text-dusk">Databases</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>The language for saving, finding and updating data in a database</span></li>
+      </ul>
+
+      <h2 data-build class="mt-10 menu-type text-[1.15rem] text-berry">Video and 3D</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2rem)] gap-y-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <li data-build data-agent="DaVinci" class="tech-card" tabindex="0"><span class="logo" style="--tint:#d5cdf0"><img src="https://cdn.simpleicons.org/davinciresolve/233A51" alt="" width="27" height="27"></span><span><b class="font-medium">DaVinci Resolve</b><span class="text-small text-dusk">Video editing</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Pro software for cutting, color grading and finishing videos</span></li>
+        <li data-build data-agent="Blender" class="tech-card" tabindex="0"><span class="logo" style="--tint:#ffc38f"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/blender/blender-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">Blender</b><span class="text-small text-dusk">3D, AI-assisted</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Free 3D software for modeling, animation and renders. I use it with AI help</span></li>
+      </ul>
+
+      <h2 data-build class="mt-10 menu-type text-[1.15rem] text-berry">Tools</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2rem)] gap-y-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <li data-build class="tech-card" tabindex="0"><span class="logo" style="--tint:#e3e0ea"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">GitHub</b><span class="text-small text-dusk">Version control</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Hosts code with Git, so every change is tracked and projects are easy to share</span></li>
+      </ul>
+      <div class="next-wrap flex justify-end">
+        <a data-build href="#experience" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-2)"/><defs><pattern id="nx-hatch-2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Experience</strong></a>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section data-page="experience" hidden class="page pt-page pb-page" aria-labelledby="experience-title">
+      <h1 id="experience-title" tabindex="-1" data-build class="font-display text-h1 font-normal">Experience</h1>
+
+      <article data-build class="relative mt-stack border-t-2 border-dashed border-ink/20 pt-7">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <h2 class="entry-title">Commissioned Computer Assembly</h2>
+          <p class="font-medium tabular-nums text-dusk">Jan – Mar 2024</p>
+        </div>
+        <div class="mt-2 flex flex-wrap items-center gap-3">
+          <p class="font-medium text-dusk">Computer Hardware Technician</p>
+          <span class="tag" style="--tint:var(--bubblegum);--r:-3deg">Freelance</span>
+        </div>
+        <ul class="mt-6 max-w-[62ch] space-y-3">
+          <li class="flex gap-3.5"><span class="mt-[.6em] size-2 shrink-0 rounded-full bg-bubblegum" aria-hidden="true"></span>Assembled custom desktop computers based on each client's requirements and budget.</li>
+          <li class="flex gap-3.5"><span class="mt-[.6em] size-2 shrink-0 rounded-full bg-periwinkle" aria-hidden="true"></span>Selected compatible components and recommended parts for performance and value.</li>
+          <li class="flex gap-3.5"><span class="mt-[.6em] size-2 shrink-0 rounded-full bg-bubblegum" aria-hidden="true"></span>Installed operating systems, drivers, and essential software.</li>
+          <li class="flex gap-3.5"><span class="mt-[.6em] size-2 shrink-0 rounded-full bg-periwinkle" aria-hidden="true"></span>Tested, troubleshot, and fixed hardware issues before handing each unit over to the client.</li>
+        </ul>
+      </article>
+
+      <h2 data-build class="mt-[clamp(3.5rem,7vw,5.5rem)] font-display text-h1 font-normal">Education</h2>
+      <div class="mt-5">
+        <article data-build class="border-t-2 border-dashed border-ink/20 py-7">
+          <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <h3 class="entry-title">Aurora State College of Technology</h3>
+            <span class="tag" style="--tint:var(--bubblegum);--r:2deg">Currently enrolled</span>
+          </div>
+          <p class="mt-2">Bachelor of Science in Information Technology, with Specialization in Digital Design</p>
+          <p class="mt-1 text-small font-medium text-dusk">Baler, Aurora</p>
+        </article>
+        <article data-build class="border-t-2 border-dashed border-ink/20 py-7">
+          <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <h3 class="entry-title">La Consolacion College – Caloocan</h3>
+            <span class="tag" style="--tint:var(--periwinkle);--r:-2deg">Graduated May 2022</span>
+          </div>
+          <p class="mt-2">Senior High School, Science, Technology, Engineering, and Mathematics (STEM)</p>
+          <p class="mt-1 text-small font-medium text-dusk">Caloocan City</p>
+        </article>
+      </div>
+      <div class="next-wrap flex justify-end">
+        <a data-build href="#projects" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-3)"/><defs><pattern id="nx-hatch-3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Projects</strong></a>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS (filled from the PROJECTS list in script.js) ===== -->
+    <section data-page="projects" hidden class="page pt-page pb-page" aria-labelledby="projects-title">
+      <h1 id="projects-title" tabindex="-1" data-build class="font-display text-h1 font-normal">Projects</h1>
+      <div id="project-list" class="mt-stack border-t-2 border-dashed border-ink/20 pt-7"></div>
+      <div class="next-wrap flex justify-end">
+        <a data-build href="#contact" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-4)"/><defs><pattern id="nx-hatch-4" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Contact</strong></a>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section data-page="contact" hidden class="page pt-page pb-page" aria-labelledby="contact-title">
+      <div class="mail">
+        <div class="env-shape" aria-hidden="true"><div class="env-body"><i class="env-liner"></i></div></div>
+        <div data-build class="surface letter">
+          <i class="l-tape l-tape-a" aria-hidden="true"></i><i class="l-tape l-tape-b" aria-hidden="true"></i>
+          <svg class="l-burst" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M0-56 11-30 38-44 29-16 56-8 31 6 46 33 17 26 12 55 0 31-12 55-17 26-46 33-31 6-56-8-29-16-38-44-11-30Z" fill="#ffe066" stroke="#0b0812" stroke-width="3.5" stroke-linejoin="round"/><text x="0" y="-2" text-anchor="middle" fill="#0b0812">Write</text><text x="0" y="16" text-anchor="middle" fill="#ff4f9a">me</text></svg>
+          <div class="letter-col">
+            <p class="letter-date" aria-hidden="true">Dear you,</p>
+            <h1 id="contact-title" tabindex="-1" class="letter-title max-w-[16ch] font-display text-h2 font-normal">Need a website, a video edit, or a PC build?</h1>
+            <svg class="l-scribble" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C40 3 70 14 110 7s75 6 110 0 55 5 77 1" fill="none" stroke="#ff4f9a" stroke-width="4" stroke-linecap="round"/></svg>
+            <p class="mt-5 max-w-[42ch] text-lede text-dusk">Tell me what you need, and I'll get back to you</p>
+            <button type="button" class="mt-8 btn btn-primary" data-mail>Email me</button>
+            <p class="letter-sign" aria-hidden="true">xoxo, Mochiii<svg class="l-heart" viewBox="0 0 40 40"><path d="M20 35C8 26 3 19 3 13 3 8 7 4 12 4c3.6 0 6.3 2 8 4.8C21.7 6 24.4 4 28 4c5 0 9 4 9 9 0 6-5 13-17 22Z" fill="#ff4f9a" stroke="#0b0812" stroke-width="2.6"/></svg></p>
+          </div>
+        </div>
+
+        <div class="env-front" aria-hidden="true">
+          <svg class="env-pocket" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="M0 0 50 46 100 0V100H0Z" fill="#ffc2dc" stroke="#0b0812" stroke-width="3.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="env-seal"><svg viewBox="0 0 40 40"><path d="M20 33C9 25 5 19 5 13.5 5 9 8.5 6 12.5 6c3.4 0 5.9 2 7.5 4.6C21.6 8 24.1 6 27.5 6 31.5 6 35 9 35 13.5 35 19 31 25 20 33Z" fill="#fff" stroke="#0b0812" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+          <p class="par-avion">By air mail <span>Par avion</span></p>
+          <span class="police env-tape"><span class="run"><span>Open for commissions ★</span><span>Open for commissions ★</span><span>Open for commissions ★</span><span>Open for commissions ★</span><span>Open for commissions ★</span><span>Open for commissions ★</span><span>Open for commissions ★</span><span>Open for commissions ★</span><span>Open for commissions ★</span><span>Open for commissions ★</span><span>Open for commissions ★</span><span>Open for commissions ★</span></span></span>
+        </div>
+      </div>
+      <div class="next-wrap flex justify-end">
+        <a data-build href="#home" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-5)"/><defs><pattern id="nx-hatch-5" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>Back to the start</small><strong class="font-display" data-cut>About me</strong></a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="hob-dialog" class="hob-dialog" aria-labelledby="hob-d-title">
+    <div class="hob-d-card">
+      <div class="hob-d-panel">
+        <span class="hob-d-art"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Desktop%20computer/3D/desktop_computer_3d.png" alt="" width="256" height="256"></span>
+        <div class="hob-d-body">
+          <p class="hob-d-kicker">Things I'm into</p>
+          <h2 id="hob-d-title" class="hob-d-title font-display"></h2>
+          <p class="hob-d-text"></p>
+          <p class="hob-d-credit"></p>
+        </div>
+      </div>
+      <button type="button" class="hob-d-close" aria-label="Close"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-48 9-26 31-38 24-14 48-10 28 5 42 25 18 23 12 47 0 27-12 47-18 23-42 25-28 5-48-10-24-14-31-38-9-26Z" fill="#ff4f9a" stroke="#0b0812" stroke-width="5" stroke-linejoin="round"/><path d="M-12-12 12 12M12-12-12 12" stroke="#0b0812" stroke-width="8" stroke-linecap="round"/></svg></button>
+    </div>
+  </dialog>
+
+  <footer class="site-foot">
+    <div class="foot-paper">
+      <p class="foot-sign"><span class="foot-by">Created by</span> <span class="foot-logo font-display" data-cut>Mochiii</span></p>
+      <div id="hud" hidden class="menu-type inline-flex items-center gap-2.5 border-[2.5px] border-line bg-white py-1 pr-1 pl-2.5 text-[.85rem] shadow-[4px_4px_0_var(--line)]">
+        <span id="hud-dots" class="flex -space-x-1.5" aria-hidden="true"></span>
+        <span id="hud-text" class="whitespace-nowrap text-dusk" aria-live="polite"></span>
+        <button type="button" class="snd" aria-pressed="true" aria-label="Sound"><svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#ff4f9a" stroke="#0b0812" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9c1 .8 1.5 1.8 1.5 3s-.5 2.2-1.5 3M18 6.5c1.8 1.4 2.8 3.3 2.8 5.5s-1 4.1-2.8 5.5" fill="none" stroke="#0b0812" stroke-width="2" stroke-linecap="round"/></svg><svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#7cc8ff" stroke="#0b0812" stroke-width="2" stroke-linejoin="round"/><path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="#0b0812" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <button id="hud-replay" type="button" class="menu-type border-2 border-line bg-hot px-3.5 py-1 text-line transition-colors hover:bg-baby">Replay</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
