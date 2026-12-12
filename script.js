@@ -455,6 +455,8 @@ function createBuilder({ autoplay }) {
     resting = false;
     const h = homePoint();
     agents.forEach((a) => {
+      cancelAnimationFrame(a.raf);
+      a.leaving = false;
       const s = slot(a, h);
       setPos(a, s.x, s.y);
       a.el.classList.remove('is-hidden');
@@ -464,6 +466,19 @@ function createBuilder({ autoplay }) {
     needed.clear();
     ring(h.x + 6, h.y + 6, '#ff7eb6', 26, 3.4);
     await sleep(T(650)); // hold the stack in the middle so it reads before the burst
+  }
+
+  // A cursor with nothing left to do flies off the nearest side of the screen, then hides
+  function leave(a) {
+    if (a.leaving || a.el.classList.contains("is-hidden")) return;
+    a.leaving = true;
+    a.el.classList.remove("is-busy", "is-wait", "is-press");
+    const left = a.x - scrollX < root.clientWidth / 2;
+    const tx = left ? scrollX - 90 : scrollX + root.clientWidth + 90;
+    const ty = a.y + (Math.random() * 2 - 1) * 140;
+    tween(a, tx, ty, { duration: 560, easing: ease.expo, free: true }).then(() => {
+      if (a.leaving) { a.el.classList.add("is-hidden"); a.leaving = false; }
+    });
   }
 
   // Click, drag out a wireframe over box b that grows with the cursor, release
@@ -575,11 +590,11 @@ function createBuilder({ autoplay }) {
       const w = waiters.shift();
       free = free.filter((a) => !picks.includes(a));
       if (w.name) needed.delete(w.name);
-      picks.forEach((a) => a.el.classList.add('is-busy'));
+      picks.forEach((a) => { if (a.leaving) { cancelAnimationFrame(a.raf); a.leaving = false; } a.el.classList.remove('is-hidden'); a.el.classList.add('is-busy'); });
       w.res(picks);
     }
-    // Nothing left to hand out: idle cursors vanish where they stand
-    if (dispatched && !waiters.length) free.forEach((a) => a.el.classList.add('is-hidden'));
+    // Nothing left to hand out: idle cursors fly off the screen
+    if (dispatched && !waiters.length) free.forEach(leave);
   }
 
   function acquire(n, name, at) {
@@ -596,7 +611,7 @@ function createBuilder({ autoplay }) {
     free.push(a);
     pump();
     // Still free: head back to the middle and wait there
-    if (free.includes(a) && !a.el.classList.contains('is-hidden')) { const p = huddle(a); tween(a, p.x, p.y, { duration: 420 }); }
+    if (free.includes(a) && !a.leaving && !a.el.classList.contains('is-hidden')) { const p = huddle(a); tween(a, p.x, p.y, { duration: 420 }); }
   }
 
   /* ---- Cards are built in layers: the empty card first, then every piece inside it,
@@ -733,7 +748,7 @@ function createBuilder({ autoplay }) {
     busy--;
     if (g === gen && !busy) {
       resting = true;
-      agents.forEach((a) => a.el.classList.add('is-hidden'));
+      agents.forEach(leave);
     }
     setStatus();
   }
