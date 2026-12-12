@@ -352,6 +352,7 @@ function finishTyping() { [...typers].forEach((t) => t.finish()); }
 
 function revealEverything() {
   finishTyping();
+  document.querySelectorAll('.coat').forEach((n) => n.remove());
   root.classList.remove('js-build');
   const layer = document.getElementById('agents');
   if (layer) layer.innerHTML = '';
@@ -616,7 +617,59 @@ function createBuilder({ autoplay }) {
 
   /* ---- Cards are built in layers: the empty card first, then every piece inside it,
      each piece drawn in by its own cursor, title first ---- */
-  const PIECE = 'h1, h2, h3, b, p, li, dt, dd, svg, img, video, .site-mock, .tag, .logo, .text-small, a.btn, a.link';
+  const PIECE = 'h1, h2, h3, b, p, li, dt, dd, svg, img, video, .site-mock, .tag, .text-small, a.btn, a.link';
+
+  /* ---- Painting: a card arrives as a plain sketch, then a cursor paints its design in,
+     row by row, before the rest of the crew drops in the content ---- */
+  const PAINT = '.note, .tech-card, .surface, .caption, .next-up, .speech, .page-sub';
+  function coat(el) {
+    const had = el.querySelector(':scope > .coat');
+    if (had) return had;
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    const c = document.createElement('i');
+    c.className = 'coat';
+    c.setAttribute('aria-hidden', 'true');
+    const rows = clamp(Math.round(el.offsetHeight / 150), 2, 3);
+    c.style.setProperty('--rows', rows);
+    for (let i = 0; i < rows; i++) {
+      const r = document.createElement('i');
+      r.className = 'coat-row';
+      c.appendChild(r);
+    }
+    el.appendChild(c);
+    return c;
+  }
+  async function paint(el, a, g) {
+    const c = el.querySelector(':scope > .coat');
+    if (!c) return;
+    const rows = [...c.children];
+    const b = box(el);
+    const pad = Math.min(14, b.w * 0.06);
+    for (let i = 0; i < rows.length; i++) {
+      if (g !== gen) return;
+      const ltr = i % 2 === 0;
+      const y = b.y + (i + 0.5) * (b.h / rows.length);
+      const x0 = ltr ? b.x + pad : b.x + b.w - pad;
+      const x1 = ltr ? b.x + b.w - pad : b.x + pad;
+      await tween(a, x0, y, { duration: i ? 90 : 160, bend: 0 });
+      if (g !== gen) return;
+      const row = rows[i];
+      row.classList.add(ltr ? 'ltr' : 'rtl');
+      a.el.classList.add('is-press');
+      SFX.play('scribble', { x: a.x - scrollX, rate: .85 + i * .06, gap: 80, vol: 2.4 });
+      await tween(a, x1, y, {
+        duration: clamp(150 + b.w * 0.2, 200, 330), easing: ease.inOut, bend: .12,
+        onStep: (e) => row.style.setProperty('--x', (e * 100).toFixed(2) + '%'),
+      });
+      row.classList.add('done');
+      a.el.classList.remove('is-press');
+    }
+    if (g !== gen) return;
+    c.classList.add('is-painted');
+    el.classList.add('is-fresh');
+    SFX.play('pop', { x: a.x - scrollX, rate: .8, gap: 120 });
+    setTimeout(() => { c.remove(); el.classList.remove('is-fresh'); }, 420);
+  }
   const MAX_HELPERS = 8;
 
   function partsOf(el) {
@@ -695,7 +748,15 @@ function createBuilder({ autoplay }) {
     if (!parts) {
       const [a] = await acquire(1, el.dataset.agent, b);
       if (g !== gen) return;
-      if (await drag(a, b, g)) { el.classList.add('is-built'); typeIn(el); }
+      if (await drag(a, b, g)) {
+        if (el.matches(PAINT)) {
+          coat(el);
+          el.classList.add('is-built');
+          await paint(el, a, g);
+          if (g !== gen) return;
+        } else el.classList.add('is-built');
+        typeIn(el);
+      }
       release(a, g);
       return;
     }
@@ -711,9 +772,12 @@ function createBuilder({ autoplay }) {
     const flags = crew.map(() => ({ on: true }));
     crew.forEach((h, k) => fidget(h, jobs[k][0].b, flags[k], g, k));
 
+    if (el.matches(PAINT)) coat(el);
     const ok = el.matches('.note, .tech-card, .surface') ? await carry(el, a, g) : await drag(a, b, g);
     if (!ok) { flags.forEach((f) => { f.on = false; }); return; }
     el.classList.add('is-shell');
+    await paint(el, a, g);
+    if (g !== gen) { flags.forEach((f) => { f.on = false; }); return; }
     release(a, g);
 
     await Promise.all(crew.map(async (h, k) => {
@@ -766,6 +830,8 @@ function createBuilder({ autoplay }) {
     finishTyping();
     agents.forEach((a) => { cancelAnimationFrame(a.raf); a.el.classList.add('is-hidden'); a.el.classList.remove('is-press', 'is-busy'); });
     layer.querySelectorAll('.frame, .ring').forEach((n) => n.remove());
+    document.querySelectorAll('.coat').forEach((n) => n.remove());
+    document.querySelectorAll('.is-fresh').forEach((n) => n.classList.remove('is-fresh'));
     document.querySelectorAll('.is-carried').forEach((el) => { el.classList.remove('is-carried'); el.style.translate = ''; });
     document.querySelectorAll('.band').forEach((band) => { band.style.clipPath = ''; });
     document.querySelectorAll('.tickers.is-unrolling').forEach((el) => el.classList.remove('is-unrolling'));
@@ -1160,6 +1226,18 @@ let startSite;
 const siteStarted = new Promise((res) => { startSite = res; });
 function initTitle() {
   const ts = document.getElementById('title-screen');
+  // The tapes: repeat the words until one copy is wider than the tape, then add a second
+  // copy right after it so the loop never shows an empty stretch
+  const fillBands = () => ts.querySelectorAll(".ts-band").forEach((band) => {
+    const spans = band.querySelectorAll("span");
+    const first = spans[0];
+    if (!first.dataset.unit) first.dataset.unit = first.textContent.trim();
+    spans.forEach((s, i) => { if (i) s.remove(); });
+    first.textContent = first.dataset.unit;
+    while (first.offsetWidth && first.offsetWidth < band.offsetWidth * 1.1) first.textContent += " " + first.dataset.unit;
+    band.appendChild(first.cloneNode(true));
+  });
+  if (ts) { fillBands(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fillBands, 200); }); }
   const skip = !root.classList.contains('has-title');
   if (!ts || skip) { if (ts) ts.remove(); startSite(); return; }
   ts.hidden = false;
