@@ -307,7 +307,49 @@ const ease = {
   inOut: (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
 };
 
+// Type text in letter by letter (quick). Titles keep their own drop-in.
+const typers = new Set();
+const TYPE_SKIP = 'h1, h2, .cut, svg, script, style, .info, .sr-only, input, textarea, select, [aria-hidden="true"]';
+function typeIn(el) {
+  if (!el || el.matches(TYPE_SKIP)) return;
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.nodeValue.trim() && !n.parentElement.closest(TYPE_SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  if (!nodes.length) return;
+  const wraps = [], chars = [];
+  for (const node of nodes) {
+    const w = document.createElement('span');
+    w.className = 'tw';
+    for (const ch of node.nodeValue) {
+      const s = document.createElement('span');
+      s.className = 'tw-c';
+      s.textContent = ch;
+      w.append(s);
+      chars.push(s);
+    }
+    node.replaceWith(w);
+    wraps.push([w, node]);
+  }
+  const per = Math.max(4, Math.min(16, 700 / chars.length)); // ms per letter, whole block in under a second
+  const start = performance.now();
+  let shown = 0;
+  const t = { finish() { if (!typers.delete(t)) return; wraps.forEach(([w, n]) => { if (w.isConnected) w.replaceWith(n); }); } };
+  typers.add(t);
+  const tick = () => {
+    if (!typers.has(t)) return;
+    const n = Math.min(chars.length, Math.floor((performance.now() - start) / per) + 1);
+    for (; shown < n; shown++) chars[shown].classList.add('on');
+    if (shown >= chars.length) { setTimeout(() => t.finish(), 40); return; }
+    setTimeout(tick, 16);
+  };
+  tick();
+}
+function finishTyping() { [...typers].forEach((t) => t.finish()); }
+
 function revealEverything() {
+  finishTyping();
   root.classList.remove('js-build');
   const layer = document.getElementById('agents');
   if (layer) layer.innerHTML = '';
@@ -632,7 +674,7 @@ function createBuilder({ autoplay }) {
     if (!parts) {
       const [a] = await acquire(1, el.dataset.agent, b);
       if (g !== gen) return;
-      if (await drag(a, b, g)) el.classList.add('is-built');
+      if (await drag(a, b, g)) { el.classList.add('is-built'); typeIn(el); }
       release(a, g);
       return;
     }
@@ -658,7 +700,7 @@ function createBuilder({ autoplay }) {
       flags[k].on = false;
       for (const part of jobs[k]) {
         if (g !== gen) return;
-        if (await drag(h, part.b, g)) part.n.classList.add('is-in');
+        if (await drag(h, part.b, g)) { part.n.classList.add('is-in'); typeIn(part.n); }
       }
       release(h, g);
     }));
@@ -700,6 +742,7 @@ function createBuilder({ autoplay }) {
   // Stop everything in flight; cards mid-air are put back
   function abort() {
     gen++;
+    finishTyping();
     agents.forEach((a) => { cancelAnimationFrame(a.raf); a.el.classList.add('is-hidden'); a.el.classList.remove('is-press', 'is-busy'); });
     layer.querySelectorAll('.frame, .ring').forEach((n) => n.remove());
     document.querySelectorAll('.is-carried').forEach((el) => { el.classList.remove('is-carried'); el.style.translate = ''; });

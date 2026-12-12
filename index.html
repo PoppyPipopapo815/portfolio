@@ -348,8 +348,8 @@
       content: ""; width: .95em; height: .7em; background: #fff;
       clip-path: polygon(0 35%, 55% 35%, 55% 0, 100% 50%, 55% 100%, 55% 65%, 0 65%);
     }
-    .hobby:nth-child(even) .hob-more { rotate: 2deg; background: var(--line); box-shadow: 3px 3px 0 var(--hot); }
-    @media (hover: hover) and (pointer: fine) { .hob:hover .hob-more { rotate: 0deg; background: var(--baby); color: var(--line); } .hob:hover .hob-more::after { background: var(--line); } }
+
+    @media (hover: hover) and (pointer: fine) { .hob:hover .hob-more { rotate: 0deg; background: #ff2f86; } }
     @media (hover: hover) and (pointer: fine) {
       .hob:hover .hob-art img { transform: scale(1.08) rotate(-1.5deg); }
       .tech-card:hover .logo img { transform: scale(1.12) rotate(-6deg) translateY(-4px); }
@@ -1119,12 +1119,11 @@
     /* Picture, label and text sit off-center, alternating sides */
     .hobby .hob { align-items: flex-start; text-align: left; padding: .9rem .9rem 1.3rem; }
     .hobby .hob-art { width: 94%; }
-    .hobby:nth-child(even) .hob { align-items: flex-end; text-align: right; }
     .hobby .hob-name { margin-top: -1.4rem; margin-left: -.4rem; font-size: clamp(1.1rem, .95rem + .6vw, 1.5rem); }
-    .hobby:nth-child(even) .hob-name { margin-left: 0; margin-right: -.4rem; }
     .hobby .hob-line { margin-top: .8rem; max-width: 18ch; }
     .hobby .hob-more { margin-top: auto; }
-    .hobby .hob-line + .hob-more { margin-top: .9rem; }
+    .hobby .hob-line { min-height: 2.7em; margin-bottom: 1rem; }
+    .hobby .hob { height: 100%; }
     /* Tech cards: logo panel cut unevenly, name label hangs off one side */
     .tech-card:nth-child(3n+1) .logo { clip-path: polygon(0 5%, 70% 0, 100% 8%, 96% 100%, 4% 92%); --slash-a: 128deg; }
     .tech-card:nth-child(3n+2) .logo { clip-path: polygon(5% 0, 100% 4%, 100% 88%, 60% 100%, 0 96%); --slash-a: 235deg; --slash: var(--baby); }
@@ -1197,7 +1196,7 @@
     @media (hover: hover) and (pointer: fine) {
       .note-lg:hover, .caption:hover, #project-list > article.note:hover, li.note.hobby:hover {
         box-shadow: none !important; rotate: 0deg; translate: 0 -6px;
-        filter: drop-shadow(3px 0 0 var(--line)) drop-shadow(-3px 0 0 var(--line)) drop-shadow(0 3px 0 var(--line)) drop-shadow(0 -3px 0 var(--line)) drop-shadow(12px 16px 0 var(--line));
+        filter: drop-shadow(3px 0 0 var(--line)) drop-shadow(-3px 0 0 var(--line)) drop-shadow(0 3px 0 var(--line)) drop-shadow(0 -3px 0 var(--line)) drop-shadow(12px 16px 0 var(--hot));
       }
     }
     /* Project cards: cuts kept away from the tags and button, more room at the bottom */
@@ -1209,6 +1208,9 @@
     body > header::before, body > header::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); right: calc(50% - 50vw); top: 0; pointer-events: none; }
     body > header::before { bottom: -12px; background: var(--line); clip-path: polygon(0 0, 100% 0, 100% 82%, 72% 100%, 38% 86%, 0 96%); }
     body > header::after { bottom: -4px; background: #fff7fb; clip-path: polygon(0 0, 100% 0, 100% 76%, 72% 92%, 38% 80%, 0 88%); box-shadow: inset 0 -6px 0 var(--hot); }
+    /* Text the cursors type in, letter by letter */
+    .tw-c { opacity: 0; }
+    .tw-c.on { opacity: 1; }
   </style>
 
   <style type="text/tailwindcss">
@@ -1271,9 +1273,6 @@
     </svg>
     <span class="ts-ghost" aria-hidden="true">Start</span>
     <span class="ts-ghost ts-ghost2" aria-hidden="true">Mochiii</span>
-    <span class="ts-scrap" style="--x:66%;--y:76%;--r:-10deg;--bg:#fff;--fg:#0b0812">Press</span>
-    <span class="ts-scrap" style="--x:76%;--y:82%;--r:6deg;--bg:#0b0812;--fg:#ff4f9a">to</span>
-    <span class="ts-scrap" style="--x:82%;--y:77%;--r:-4deg;--bg:#7cc8ff;--fg:#0b0812">Start</span>
     <svg class="ts-spark" style="--x:62%;--y:14%;--s:2.4rem;--d:2.3s" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C1.4-1.4 1.4-1.4 11 0 1.4 1.4 1.4 1.4 0 11-1.4 1.4-1.4 1.4-11 0-1.4-1.4-1.4-1.4 0-11Z" fill="#ff4f9a" stroke="#0b0812" stroke-width="1.6"/></svg>
     <svg class="ts-spark" style="--x:94%;--y:40%;--s:2rem;--d:2.7s" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C1.4-1.4 1.4-1.4 11 0 1.4 1.4 1.4 1.4 0 11-1.4 1.4-1.4 1.4-11 0-1.4-1.4-1.4-1.4 0-11Z" fill="#fff" stroke="#0b0812" stroke-width="1.6"/></svg>
     <svg class="ts-spark" style="--x:54%;--y:46%;--s:1.6rem;--d:2s" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C1.4-1.4 1.4-1.4 11 0 1.4 1.4 1.4 1.4 0 11-1.4 1.4-1.4 1.4-11 0-1.4-1.4-1.4-1.4 0-11Z" fill="#7cc8ff" stroke="#0b0812" stroke-width="1.6"/></svg>
