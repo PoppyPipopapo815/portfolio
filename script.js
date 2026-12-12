@@ -610,7 +610,10 @@ function createBuilder({ autoplay }) {
       for (let p = n.parentElement; p && p !== el; p = p.parentElement) if (p.matches(PIECE)) return true;
       return false;
     };
-    const nodes = [...el.querySelectorAll(PIECE)].filter((n) => !nested(n));
+    // Hover-only pieces (the "What is it?" bubble, the i badge) are not drawn by a cursor
+    const hoverOnly = (n) => n.closest(".info, .info-dot");
+    el.querySelectorAll(PIECE).forEach((n) => { if (hoverOnly(n)) { n.dataset.part = ""; n.classList.add("is-in"); } });
+    const nodes = [...el.querySelectorAll(PIECE)].filter((n) => !nested(n) && !hoverOnly(n));
     const head = nodes.find((n) => n.matches('h1, h2, h3')) || nodes.find((n) => n.matches('b, p.font-display'));
     const parts = [];
     for (const n of head ? [head, ...nodes.filter((x) => x !== head)] : nodes) {
