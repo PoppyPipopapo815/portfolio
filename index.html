@@ -1311,6 +1311,68 @@
     .coat-row.done { visibility: hidden; }
     .coat.is-painted { opacity: 0; outline-color: transparent; }
     .js-build [data-build].is-built.was-painted { animation: none; }
+
+    /* Stack: bigger cards and Experience-style group labels */
+    [data-page="stack"] .tech-card { font-size: 1.12em; }
+    .stack-group { font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.6rem); }
+
+    /* "What is it?" bubble: a tilted, jagged comic panel with a slanted label and a tail */
+    .tech-card > .info {
+      width: min(18.5rem, 82vw); padding: 1.6rem 1.1rem 1.05rem; text-align: left;
+      background: none; border: 0; border-radius: 0; box-shadow: none;
+      font-size: 1rem; line-height: 1.45;
+      filter: drop-shadow(3px 0 0 var(--line)) drop-shadow(-3px 0 0 var(--line)) drop-shadow(0 3px 0 var(--line)) drop-shadow(0 -3px 0 var(--line)) drop-shadow(7px 8px 0 var(--hot));
+    }
+    .tech-card > .info::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        repeating-linear-gradient(135deg, transparent 0 8px, rgb(255 79 154 / .2) 8px 12px) right bottom / 42% 58% no-repeat,
+        linear-gradient(#fff, #fff7fb);
+      clip-path: polygon(3% 7%, 100% 0, 97% 100%, 0 94%);
+    }
+    .tech-card > .info::after {
+      left: calc(50% - 12px - var(--dx, 0px)); bottom: -15px; width: 24px; height: 18px;
+      background: #fff7fb; border: 0; rotate: 0deg; clip-path: polygon(0 0, 100% 0, 25% 100%);
+    }
+    .tech-card > .info b {
+      position: absolute; top: -.95rem; left: -.55rem; margin: 0; padding: .4rem .7rem .32rem;
+      background: var(--line); color: #fff; font-size: 1rem; letter-spacing: .07em; rotate: -4deg;
+      box-shadow: 3px 3px 0 var(--hot);
+    }
+    .tech-card > .info b::after { content: " \2605"; color: var(--hot); }
+
+    /* Hobby pop-up: 30% bigger on desktop */
+    @media (min-width: 900px) {
+      .hob-dialog { max-width: min(68rem, calc(100vw - 2rem)); max-height: 100dvh; }
+      .hob-d-panel { grid-template-columns: minmax(0, 21rem) 1fr; min-height: min(53rem, calc(100dvh - 7rem)); }
+      .hob-d-title { font-size: clamp(2.6rem, 1.8rem + 3vw, 4.2rem); }
+      .hob-d-text { font-size: clamp(1.15rem, 1rem + .45vw, 1.42rem); }
+      .hob-d-facts div { grid-template-columns: 8.5rem 1fr; padding: .5rem .9rem; }
+      .hob-d-facts dt { font-size: 1.05rem; }
+      .hob-d-facts dd { font-size: 1.2rem; }
+      .hob-d-close { font-size: 1.45rem; }
+      .hob-d-credit { font-size: .85rem; }
+    }
+
+    /* Experience: bigger, with sparkle bullets instead of dots */
+    [data-page="experience"] .entry-title { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.3rem); }
+    [data-page="experience"] article { font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); }
+    [data-page="experience"] article .tag { font-size: .95rem; }
+    [data-page="experience"] article .text-small { font-size: 1rem; }
+    [data-page="experience"] article ul { max-width: 68ch; }
+    [data-page="experience"] li > span[aria-hidden="true"] {
+      width: .85rem; height: .85rem; margin-top: .35em; border-radius: 0;
+      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    }
+
+    /* Project badges: a big outlined first word, the rest on a small second line */
+    .burst b { padding: 0 18%; }
+    .burst .b1, .burst .b2 { display: block; }
+    .burst .b1 {
+      font-size: min(calc(var(--size, 6.5rem) * .3), calc(var(--size, 6.5rem) * 1.1 / var(--len, 3)));
+      line-height: .9; color: #fff; -webkit-text-stroke: 5px var(--line); paint-order: stroke fill;
+    }
+    .burst .b2 { margin-top: .15em; font-family: var(--font-menu); font-size: calc(var(--size, 6.5rem) * .13); letter-spacing: .06em; }
   </style>
 
   <style type="text/tailwindcss">
@@ -1569,8 +1631,8 @@
       <h1 id="stack-title" tabindex="-1" data-build class="font-display text-h1 font-normal">Stack</h1>
       <p data-build class="page-sub">The languages, frameworks and tools I work with. <span>Hover or tap a card to learn what it is</span></p>
 
-      <h2 data-build class="mt-[clamp(2.5rem,5vw,3.5rem)] menu-type text-[1.15rem] text-berry">Front end</h2>
-      <ul class="mt-8 grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2rem)] gap-y-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <h2 data-build class="stack-group mt-[clamp(2.5rem,5vw,3.5rem)] entry-title">Front end</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2rem)] gap-y-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-3 lg:grid-cols-4">
         <li data-build data-agent="HTML" class="tech-card" tabindex="0"><span class="logo" style="--tint:#ffb59a"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">HTML</b><span class="text-small text-dusk">Markup</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>The structure of every web page: headings, text, links and images</span></li>
         <li data-build data-agent="CSS" class="tech-card" tabindex="0"><span class="logo" style="--tint:#9cc3ff"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">CSS</b><span class="text-small text-dusk">Styling</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Styles the page: colors, fonts, spacing and layouts</span></li>
         <li data-build data-agent="JavaScript" class="tech-card" tabindex="0"><span class="logo" style="--tint:#ffe58a"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">JavaScript</b><span class="text-small text-dusk">Language</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Makes pages interactive, like menus, animations and forms</span></li>
@@ -1580,8 +1642,8 @@
         <li data-build data-agent="Tailwind" class="tech-card" tabindex="0"><span class="logo" style="--tint:#9debf0"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">Tailwind CSS</b><span class="text-small text-dusk">CSS framework</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Tiny utility classes you combine right in the HTML. This site is styled with it</span></li>
       </ul>
 
-      <h2 data-build class="mt-10 menu-type text-[1.15rem] text-berry">Back end</h2>
-      <ul class="mt-8 grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2rem)] gap-y-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <h2 data-build class="stack-group mt-[clamp(3rem,6vw,4.5rem)] entry-title">Back end</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2rem)] gap-y-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-3 lg:grid-cols-4">
         <li data-build data-agent="PHP" class="tech-card" tabindex="0"><span class="logo" style="--tint:#b8bef5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">PHP</b><span class="text-small text-dusk">Language</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>A server-side language that builds pages before they reach the browser</span></li>
         <li data-build data-agent="Laravel" class="tech-card" tabindex="0"><span class="logo" style="--tint:#ffaaa5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/laravel/laravel-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">Laravel</b><span class="text-small text-dusk">PHP framework</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>A PHP framework for web apps, with routing, databases and logins built in</span></li>
         <li data-build data-agent="Node.js" class="tech-card" tabindex="0"><span class="logo" style="--tint:#b5e6a1"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original-wordmark.svg" alt="" width="27" height="27"></span><span><b class="font-medium">Node.js</b><span class="text-small text-dusk">JavaScript runtime</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Runs JavaScript on the server, for APIs, tools and real-time apps</span></li>
@@ -1589,15 +1651,18 @@
         <li data-build data-agent="SQL" class="tech-card" tabindex="0"><span class="logo" style="--tint:#a8d8f0"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a63e0' stroke-width='2' stroke-linecap='round'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/%3E%3C/svg%3E" alt="" width="27" height="27"></span><span><b class="font-medium">SQL</b><span class="text-small text-dusk">Databases</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>The language for saving, finding and updating data in a database</span></li>
       </ul>
 
-      <h2 data-build class="mt-10 menu-type text-[1.15rem] text-berry">Video and 3D</h2>
-      <ul class="mt-8 grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2rem)] gap-y-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <h2 data-build class="stack-group mt-[clamp(3rem,6vw,4.5rem)] entry-title">Video and 3D</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2rem)] gap-y-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-3 lg:grid-cols-4">
         <li data-build data-agent="DaVinci" class="tech-card" tabindex="0"><span class="logo" style="--tint:#d5cdf0"><img src="https://cdn.simpleicons.org/davinciresolve/233A51" alt="" width="27" height="27"></span><span><b class="font-medium">DaVinci Resolve</b><span class="text-small text-dusk">Video editing</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Pro software for cutting, color grading and finishing videos</span></li>
         <li data-build data-agent="Blender" class="tech-card" tabindex="0"><span class="logo" style="--tint:#ffc38f"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/blender/blender-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">Blender</b><span class="text-small text-dusk">3D, AI-assisted</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Free 3D software for modeling, animation and renders. I use it with AI help</span></li>
       </ul>
 
-      <h2 data-build class="mt-10 menu-type text-[1.15rem] text-berry">Tools</h2>
-      <ul class="mt-8 grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2rem)] gap-y-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <h2 data-build class="stack-group mt-[clamp(3rem,6vw,4.5rem)] entry-title">Tools</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-x-[clamp(1rem,2.4vw,2rem)] gap-y-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-3 lg:grid-cols-4">
         <li data-build class="tech-card" tabindex="0"><span class="logo" style="--tint:#e3e0ea"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">GitHub</b><span class="text-small text-dusk">Version control</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Hosts code with Git, so every change is tracked and projects are easy to share</span></li>
+        <li data-build class="tech-card" tabindex="0"><span class="logo" style="--tint:#f1f0f5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vercel/vercel-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">Vercel</b><span class="text-small text-dusk">Hosting</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Puts websites online. This portfolio goes live on Vercel every time new code is pushed</span></li>
+        <li data-build class="tech-card" tabindex="0"><span class="logo" style="--tint:#ffd2bf"><img src="https://cdn.simpleicons.org/claude/D97757" alt="" width="27" height="27"></span><span><b class="font-medium">Claude Code</b><span class="text-small text-dusk">AI coding</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>An AI coding assistant that reads a project, writes and fixes code, and runs it in the terminal</span></li>
+        <li data-build class="tech-card" tabindex="0"><span class="logo" style="--tint:#d6f0e6"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/openai.svg" alt="" width="27" height="27"></span><span><b class="font-medium">Codex</b><span class="text-small text-dusk">AI coding</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>OpenAI's coding agent that writes, explains and reviews code from plain instructions</span></li>
       </ul>
       <div class="next-wrap flex justify-end">
         <a data-build href="/experience" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-2)"/><defs><pattern id="nx-hatch-2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Experience</strong></a>

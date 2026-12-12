@@ -114,7 +114,7 @@ function renderProjects() {
     <article data-build class="note flex flex-col p-[clamp(1rem,2.5vw,1.5rem)]">
       <div class="relative">
         ${media(p.media)}
-        ${p.badge ? `<span class="burst absolute -top-6 -right-5 z-10" data-burst="${esc(p.badge)}" data-color="${i % 2 ? '#7cc8ff' : '#ff4f9a'}" style="--size:5.5rem;--r:${i % 2 ? -10 : 12}deg"></span>` : ''}
+        ${p.badge ? `<span class="burst absolute -top-9 -right-7 z-10" data-burst="${esc(p.badge)}" data-color="${i % 2 ? '#7cc8ff' : '#ff4f9a'}" style="--size:7.25rem;--r:${i % 2 ? -10 : 12}deg"></span>` : ''}
       </div>
       <h2 class="p-title">${esc(p.title)}</h2>
       ${p.kind ? `<p class="p-kind">${esc(p.kind)}</p>` : ''}
@@ -920,7 +920,9 @@ function burstSvg(color) {
 }
 function drawBursts(scope = document) {
   scope.querySelectorAll('[data-burst]').forEach((el) => {
-    el.innerHTML = burstSvg(el.dataset.color || '#ff4f9a') + '<b>' + esc(el.dataset.burst) + '</b>';
+    const [first, ...rest] = el.dataset.burst.trim().split(/\s+/);
+    el.style.setProperty('--len', Math.max(3, first.length));
+    el.innerHTML = burstSvg(el.dataset.color || '#ff4f9a') + '<b><span class="b1">' + esc(first) + '</span>' + (rest.length ? '<span class="b2">' + esc(rest.join(' ')) + '</span>' : '') + '</b>';
   });
 }
 
