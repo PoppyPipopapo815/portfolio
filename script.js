@@ -45,7 +45,7 @@ const PROJECTS = [
     description: 'A 49-second vertical ad for a perfume brand. 3D-rendered bottles float past roses, citrus and marble pedestals before the whole collection lines up for the reveal.',
     tags: ['Blender', 'DaVinci Resolve', '3D product ad'],
     badge: '3D ad',
-    media: { type: 'video', src: 'media/richco-ad.mp4', posterAt: 24 },
+    media: { type: 'video', src: '/media/richco-ad.mp4', posterAt: 24 },
   },
 ];
 
@@ -76,7 +76,7 @@ function renderProjects() {
           My older project files were lost when I reformatted my PC, so I'm
           rebuilding them now. Want to see something specific I've worked on?
         </p>
-        <a href="#contact"
+        <a href="/contact"
            class="mt-5 inline-block font-medium text-berry underline decoration-2 underline-offset-[6px] hover:text-ink">
           Ask about my work
         </a>
@@ -151,43 +151,16 @@ function jumpToTop() {
   else window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-let lastTap = null;
-document.addEventListener('pointerdown', (e) => { lastTap = { x: e.clientX, y: e.clientY }; }, true);
-document.addEventListener('keydown', () => { lastTap = null; }, true);
-function initPages() {
-  const pages = [...document.querySelectorAll('[data-page]')];
-  const links = [...document.querySelectorAll('[data-nav]')];
-  const menuBtn = document.getElementById('menu-btn');
-  const navList = document.getElementById('nav-list');
-
-  const setMenu = (open) => {
-    menuBtn.setAttribute('aria-expanded', String(open));
-    navList.classList.toggle('max-md:hidden', !open);
-    navList.classList.toggle('max-md:flex', open);
-  };
-  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-  document.addEventListener('click', (e) => { if (!e.target.closest('nav')) setMenu(false); });
-
-  const fromHash = () => {
-    const name = location.hash.slice(1);
-    return pages.some((p) => p.dataset.page === name) ? name : null;
-  };
-
-  // Sweep a slash across the screen, swap the page while it covers everything
-  let firstShow = true;
-  function show(name, focus) {
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (firstShow || calm) { firstShow = false; swap(name, focus); return; }
+// The page-change burst: rings open from (x, y), the page name pops in, then onCovered() swaps what is underneath
+function burst(label, x, y, onCovered) {
     document.querySelector('.wipe')?.remove();
     const w = document.createElement('div');
     w.className = 'wipe';
     w.setAttribute('aria-hidden', 'true');
-    const x = lastTap ? lastTap.x : innerWidth / 2, y = lastTap ? lastTap.y : innerHeight / 2;
     w.style.setProperty('--x', x + 'px');
     w.style.setProperty('--y', y + 'px');
     const star = (c) => '<svg class="spark" viewBox="-12 -12 24 24"><path d="M0-11C1.5-1.5 1.5-1.5 11 0 1.5 1.5 1.5 1.5 0 11-1.5 1.5-1.5 1.5-11 0-1.5-1.5-1.5-1.5 0-11Z" fill="' + c + '" stroke="#0b0812" stroke-width="1.6"/></svg>';
-    w.innerHTML = '<i></i><i></i><i><b class="font-display">' + esc((PAGE_TITLES[name] || '').split(' |')[0]) + '</b></i>' +
+    w.innerHTML = '<i></i><i></i><i><b class="font-display">' + esc(label) + '</b></i>' +
       ['#fff', '#ff4f9a', '#7cc8ff', '#ffe27a', '#fff', '#ff4f9a', '#7cc8ff', '#ffe27a'].map(star).join('');
     cutOut(w.querySelector('b'), 4);
     document.body.appendChild(w);
@@ -215,7 +188,7 @@ function initPages() {
       { duration: 420, delay: 300 + k * 40, easing: pop, fill: 'backwards' }));
     word.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }], { duration: 900, delay: 300, easing: io, fill: 'forwards' });
     Promise.all(opens.map((o) => o.finished)).then(() => new Promise((res) => setTimeout(res, 260 + letters.length * 40))).then(() => {
-      swap(name, focus);
+      onCovered();
       SFX.play('sweep', { rate: .85 });
       document.querySelector('main').animate([{ opacity: 0, transform: 'scale(.97) translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 180, easing: out, fill: 'backwards' });
       // 4. Letters drop away and the rings close into the center of the screen
@@ -227,9 +200,48 @@ function initPages() {
         { duration: 560, delay: 120 + k * 90, easing: io, fill: 'forwards' }));
       Promise.all(closes.map((o) => o.finished)).then(() => w.remove());
     }).catch(() => w.remove());
+}
+
+let lastTap = null;
+document.addEventListener('pointerdown', (e) => { lastTap = { x: e.clientX, y: e.clientY }; }, true);
+document.addEventListener('keydown', () => { lastTap = null; }, true);
+function initPages() {
+  const pages = [...document.querySelectorAll('[data-page]')];
+  const links = [...document.querySelectorAll('[data-nav]')];
+  const menuBtn = document.getElementById('menu-btn');
+  const navList = document.getElementById('nav-list');
+
+  const setMenu = (open) => {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    navList.classList.toggle('max-md:hidden', !open);
+    navList.classList.toggle('max-md:flex', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('nav')) setMenu(false); });
+
+  const ROUTES = { home: '/', stack: '/stack', experience: '/experience', projects: '/projects', contact: '/contact' };
+  const fromPath = () => {
+    const p = location.pathname.replace(/\/+$/, '') || '/';
+    return Object.keys(ROUTES).find((k) => ROUTES[k] === p) || null;
+  };
+  // Old links like /#stack still work, and get the clean address
+  const legacy = location.hash.slice(1);
+  if (ROUTES[legacy]) history.replaceState(null, '', ROUTES[legacy]);
+  const fromHash = fromPath;
+  let current = null;
+
+  // Sweep a slash across the screen, swap the page while it covers everything
+  let firstShow = true;
+  function show(name, focus) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (firstShow || calm) { firstShow = false; swap(name, focus); return; }
+    const x = lastTap ? lastTap.x : innerWidth / 2, y = lastTap ? lastTap.y : innerHeight / 2;
+    burst((PAGE_TITLES[name] || '').split(' |')[0], x, y, () => swap(name, focus));
   }
 
   function swap(name, focus) {
+    current = name;
     let active = null;
     pages.forEach((p) => {
       p.hidden = p.dataset.page !== name;
@@ -246,10 +258,17 @@ function initPages() {
     if (builder) builder.enterPage(active);
   }
 
-  window.addEventListener('hashchange', () => {
-    const name = fromHash();
-    if (name) show(name, true);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const name = Object.keys(ROUTES).find((k) => a.getAttribute('href') === ROUTES[k]);
+    if (!name) return;
+    e.preventDefault();
+    if (name === current) { setMenu(false); return; }
+    history.pushState({ page: name }, '', ROUTES[name]);
+    show(name, true);
   });
+  window.addEventListener('popstate', () => show(fromPath() || 'home', true));
 
   show(fromHash() || 'home', false);
 }
@@ -956,19 +975,6 @@ function initExtras() {
     setTimeout(() => s.remove(), 600);
   });
 
-  // Cards lean toward the pointer in 3D
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.addEventListener('pointermove', (e) => {
-      const c = e.target.closest?.('.note, .tech-card');
-      document.querySelectorAll('.is-leaning').forEach((el) => { if (el !== c) { el.classList.remove('is-leaning'); el.style.transform = ''; } });
-      if (!c || c.classList.contains('is-carried')) return;
-      const b = c.getBoundingClientRect();
-      const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-      c.classList.add('is-leaning');
-      c.style.transform = `perspective(800px) rotateX(${(-y * 10).toFixed(1)}deg) rotateY(${(x * 12).toFixed(1)}deg)`;
-    });
-  }
-
   // Background doodles drift and turn as you scroll, each at its own pace
   const doodles = [...document.querySelectorAll('.doodle')].map((el, i) => ({ el, k: [0.06, -0.09, 0.12, -0.05, 0.08][i % 5], t: [0.03, -0.05, 0.04, -0.06, 0.05][i % 5] }));
   let last = -1;
@@ -985,7 +991,7 @@ function initExtras() {
 
 
 /* ---------- Sound ----------
-   Short sounds made with earshot (media/sfx). Played through Web Audio so they can overlap,
+   Short sounds made with earshot (/media/sfx). Played through Web Audio so they can overlap,
    with a small random change in pitch so repeats don't sound copied. Off until the visitor's
    first click or key press (browsers require it); the choice to mute is remembered. */
 const SFX = (() => {
@@ -996,7 +1002,7 @@ const SFX = (() => {
   let ctx = null, master = null, voices = 0;
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   const decoder = OAC ? new OAC(1, 1, 48000) : null;
-  if (decoder) Object.keys(LEVEL).forEach((n) => fetch('media/sfx/' + n + '.wav').then((r) => r.arrayBuffer()).then((a) => decoder.decodeAudioData(a)).then((b) => { buffers[n] = b; }).catch(() => {}));
+  if (decoder) Object.keys(LEVEL).forEach((n) => fetch('/media/sfx/' + n + '.wav').then((r) => r.arrayBuffer()).then((a) => decoder.decodeAudioData(a)).then((b) => { buffers[n] = b; }).catch(() => {}));
   let muted = localStorage.getItem('mochiii-sound') === 'off';
   const buttons = () => document.querySelectorAll('.snd');
   const sync = () => buttons().forEach((b) => { b.setAttribute('aria-pressed', String(!muted)); b.setAttribute('aria-label', muted ? 'Sound off. Turn sound on' : 'Sound on. Turn sound off'); });
@@ -1008,7 +1014,7 @@ const SFX = (() => {
     master = ctx.createGain();
     master.gain.value = muted ? 0 : .6;
     master.connect(ctx.destination);
-    if (!decoder) Object.keys(LEVEL).forEach((n) => fetch('media/sfx/' + n + '.wav').then((r) => r.arrayBuffer()).then((a) => ctx.decodeAudioData(a)).then((b) => { buffers[n] = b; }).catch(() => {}));
+    if (!decoder) Object.keys(LEVEL).forEach((n) => fetch('/media/sfx/' + n + '.wav').then((r) => r.arrayBuffer()).then((a) => ctx.decodeAudioData(a)).then((b) => { buffers[n] = b; }).catch(() => {}));
   }
   ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => document.addEventListener(ev, unlock, { capture: true, passive: true }));
   function play(name, o = {}) {
@@ -1118,33 +1124,29 @@ function initTitle() {
       if (what === 'stay') { SFX.play('close'); msg.hidden = true; setMenu(['Continue', 'Exit'], 'start'); return; }
       leaving = true;
       SFX.play('confirm');
-      SFX.play('whoosh', { delay: .12, rate: .9 });
       const done = () => { ts.remove(); document.body.style.overflow = ''; if (lenis) lenis.start(); startSite(); };
       if (calm) { ts.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).finished.then(done, done); return; }
-      const cut = document.createElement('div');
-      cut.className = 'ts-cut';
-      cut.innerHTML = '<i></i><i></i><i></i>';
-      document.body.appendChild(cut);
-      const bands = [...cut.children];
-      const io = 'cubic-bezier(.65, 0, .35, 1)';
-      // bands slam in across the screen, the title screen goes, the bands fly off the other way
-      const ins = bands.map((band, k) => band.animate([{ translate: (k % 2 ? '' : '-') + '110% 0' }, { translate: '0 0' }], { duration: 300, delay: k * 60, easing: io, fill: 'both' }));
-      // If the browser is not drawing frames (a hidden tab), go on anyway after a moment
-      const wait = (ms) => new Promise((res) => setTimeout(res, ms));
-      Promise.race([Promise.all(ins.map((a) => a.finished)), wait(900)]).then(() => {
+      const rb = b.getBoundingClientRect ? b.getBoundingClientRect() : null;
+      burst(PAGE_TITLES.home.split(' |')[0], rb ? rb.left + rb.width / 2 : innerWidth / 2, rb ? rb.top + rb.height / 2 : innerHeight / 2, () => {
         ts.remove(); document.body.style.overflow = ''; if (lenis) lenis.start();
-        SFX.play('sweep', { rate: .85 });
-        const outs = bands.map((band, k) => band.animate([{ translate: '0 0' }, { translate: (k % 2 ? '-' : '') + '110% 0' }], { duration: 380, delay: 120 + k * 70, easing: io, fill: 'both' }));
-        Promise.all(outs.map((a) => a.finished)).then(() => cut.remove());
-        setTimeout(startSite, 260);
+        setTimeout(startSite, 200);
       });
       return;
     }
     if (what === 'exit') {
-      SFX.play('flick', { rate: .9 });
-      msg.textContent = 'Leaving already? Thanks for stopping by';
+      // Close the tab if the browser allows it, otherwise go back to where the visitor came from
+      leaving = true;
+      SFX.play('close');
+      msg.textContent = 'Thanks for stopping by. See you next time';
       msg.hidden = false;
-      setMenu(['Stay', 'Leave'], 'exit');
+      setTimeout(() => {
+        window.close();
+        setTimeout(() => {
+          if (history.length > 1) { history.back(); return; }
+          msg.textContent = 'Thanks for stopping by. You can close this tab now';
+          leaving = false;
+        }, 250);
+      }, 650);
       return;
     }
     if (what === 'leave') {

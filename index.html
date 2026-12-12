@@ -281,7 +281,7 @@
     li.note.hobby:nth-child(3n+1) { --cut: polygon(0 3%, 62% 0, 100% 4%, 97% 58%, 100% 100%, 30% 97%, 3% 100%, 0 46%); }
     li.note.hobby:nth-child(3n+2) { --cut: polygon(4% 0, 100% 2%, 98% 40%, 100% 96%, 58% 100%, 0 97%, 2% 55%); }
     li.note.hobby:nth-child(3n)   { --cut: polygon(0 0, 44% 3%, 100% 0, 96% 50%, 99% 98%, 6% 100%, 0 70%); }
-    li.note.hobby:nth-child(3n+2) { translate: 0 1.5rem; }
+    li.note.hobby:nth-child(3n+2) { margin-top: 1.5rem; }
     .hobby .hob-art { clip-path: polygon(0 6%, 100% 0, 96% 92%, 4% 100%); box-shadow: none; }
     .hobby:nth-child(even) .hob-art { clip-path: polygon(3% 0, 100% 5%, 100% 100%, 0 93%); }
     .hobby .hob-art::after { content: none; }
@@ -290,7 +290,7 @@
     .hob-art.trio img:nth-child(1) { grid-column: 1; clip-path: polygon(0 0, 100% 0, 62% 100%, 0 100%); }
     .hob-art.trio img:nth-child(2) { grid-column: 2; margin-left: -35%; clip-path: polygon(40% 0, 100% 0, 62% 100%, 2% 100%); }
     .hob-art.trio img:nth-child(3) { grid-column: 3; margin-left: -70%; width: 170%; clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%); }
-    @media (max-width: 767.98px) { li.note.hobby:nth-child(3n+2) { translate: none; } li.note.hobby:nth-child(even) { translate: 0 1rem; } }
+    @media (max-width: 767.98px) { li.note.hobby:nth-child(3n+2) { margin-top: 0; } li.note.hobby:nth-child(even) { margin-top: 1rem; } }
     /* Tech logos sit in a cut shard too */
     .tech-card .logo { clip-path: polygon(0 5%, 100% 0, 97% 94%, 3% 100%); }
     .tech-card:nth-child(even) .logo { clip-path: polygon(4% 0, 100% 6%, 100% 100%, 0 95%); }
@@ -1050,7 +1050,7 @@
 
     /* Page change: a Persona-style slash of black, pink and blue sweeps across */
     /* Page change: an iris bursts from the click, letters pop, then it closes onto the new page */
-    .wipe { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+    .wipe { position: fixed; inset: 0; z-index: 300; pointer-events: none; overflow: hidden; }
     .wipe i { position: absolute; inset: 0; clip-path: circle(0 at var(--x) var(--y)); will-change: clip-path; }
     .wipe i:nth-child(1) { background: var(--baby); }
     .wipe i:nth-child(2) { background: var(--hot); }
@@ -1129,8 +1129,11 @@
     .tech-card:nth-child(3n+1) .logo { clip-path: polygon(0 5%, 70% 0, 100% 8%, 96% 100%, 4% 92%); --slash-a: 128deg; }
     .tech-card:nth-child(3n+2) .logo { clip-path: polygon(5% 0, 100% 4%, 100% 88%, 60% 100%, 0 96%); --slash-a: 235deg; --slash: var(--baby); }
     .tech-card:nth-child(3n)   .logo { clip-path: polygon(0 0, 100% 6%, 94% 60%, 100% 100%, 0 92%); --slash-a: 300deg; }
-    .tech-card:nth-child(odd) > span:not(.logo) { align-self: flex-start; }
-    .tech-card:nth-child(even) > span:not(.logo) { align-self: flex-end; text-align: right; }
+    /* Same text placement on every card: name label bottom-left, description under it, clear of the corner stripe */
+    .tech-card > span:not(.logo, .info) { align-self: stretch; align-items: flex-start !important; text-align: left; padding: 0 2.6rem 0 .35rem; }
+    .tech-card > span:not(.logo, .info) > b { rotate: -2deg; margin-left: -.9rem; margin-right: -2.2rem; max-width: none; }
+    .tech-card > span:not(.logo, .info) > .text-small { margin-top: .6rem; }
+    .tech-card > .info { text-align: center; }
 
     /* Project screenshot: an uneven cut with a pink and black shard behind it */
     .p-shot { position: relative; isolation: isolate; margin: .4rem .6rem 0 0; }
@@ -1188,6 +1191,24 @@
     .caption { --paper: #fff1f7; --shade: var(--baby); --cut: polygon(0 10%, 62% 0, 100% 7%, 98% 100%, 34% 93%, 2% 100%); }
     #project-list > article.note:nth-child(odd) { --cut: polygon(2% 0, 100% 3%, 97% 58%, 100% 100%, 42% 98%, 0 100%, 3% 44%); }
     #project-list > article.note:nth-child(even) { --shade: var(--baby); --cut: polygon(0 2%, 70% 0, 98% 4%, 100% 100%, 6% 97%, 0 62%); }
+
+    /* Hover: the cut cards straighten and lift a little, the shadow follows the cut (no square box behind) */
+    .note-lg, .caption, #project-list > article.note, li.note.hobby { transition: rotate .2s var(--snap), translate .2s var(--snap), filter .2s ease; }
+    @media (hover: hover) and (pointer: fine) {
+      .note-lg:hover, .caption:hover, #project-list > article.note:hover, li.note.hobby:hover {
+        box-shadow: none !important; rotate: 0deg; translate: 0 -6px;
+        filter: drop-shadow(3px 0 0 var(--line)) drop-shadow(-3px 0 0 var(--line)) drop-shadow(0 3px 0 var(--line)) drop-shadow(0 -3px 0 var(--line)) drop-shadow(12px 16px 0 var(--line));
+      }
+    }
+    /* Project cards: cuts kept away from the tags and button, more room at the bottom */
+    #project-list > article.note { padding-bottom: clamp(1.75rem, 3vw, 2.25rem); }
+    #project-list > article.note:nth-child(odd) { --cut: polygon(2% 0, 100% 3%, 98% 58%, 100% 100%, 0 99%, 1% 40%); }
+    #project-list > article.note:nth-child(even) { --cut: polygon(0 2%, 70% 0, 98% 4%, 100% 100%, 0 98%); }
+    /* The header sits on its own paper strip, so the background can run all the way to the top */
+    body > header { isolation: isolate; padding-bottom: clamp(1rem, 2vw, 1.5rem); }
+    body > header::before, body > header::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); right: calc(50% - 50vw); top: 0; pointer-events: none; }
+    body > header::before { bottom: -12px; background: var(--line); clip-path: polygon(0 0, 100% 0, 100% 82%, 72% 100%, 38% 86%, 0 96%); }
+    body > header::after { bottom: -4px; background: #fff7fb; clip-path: polygon(0 0, 100% 0, 100% 76%, 72% 92%, 38% 80%, 0 88%); box-shadow: inset 0 -6px 0 var(--hot); }
   </style>
 
   <style type="text/tailwindcss">
@@ -1291,8 +1312,8 @@
   <div class="scene" aria-hidden="true">
     <svg class="shards" viewBox="0 0 100 100" preserveAspectRatio="none">
       <polygon points="30,0 35,0 15,100 10,100" fill="#fff" fill-opacity=".55"/>
-      <polygon points="60,12 100,7 100,56 84,40" fill="#0b0812"/>
-      <polygon points="56,12 60,12 100,60 100,64" fill="#ff4f9a"/>
+      <polygon points="58,0 100,0 100,56 84,40" fill="#0b0812"/>
+      <polygon points="54,0 58,0 100,60 100,64" fill="#ff4f9a"/>
       <polygon points="0,60 30,79 37,100 0,100" fill="#0b0812"/>
       <polygon points="0,55 0,59 33,100 29,100" fill="#7cc8ff"/>
       <polygon points="0,84 12,100 0,100" fill="#ff4f9a"/>
@@ -1312,7 +1333,7 @@
 
   <!-- HEADER -->
   <header class="relative z-50 mx-auto flex w-full max-w-[80rem] items-center justify-between gap-6 px-gutter pt-[clamp(1rem,2vw,1.75rem)]">
-    <a href="#home" class="menu-type text-[clamp(1.35rem,1.1rem+.8vw,1.75rem)] leading-none [text-shadow:2px_2px_0_var(--hot)] text-ink">Mochiii</a>
+    <a href="/" class="menu-type text-[clamp(1.35rem,1.1rem+.8vw,1.75rem)] leading-none [text-shadow:2px_2px_0_var(--hot)] text-ink">Mochiii</a>
 
     <nav aria-label="Pages">
       <button id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" class="menu-type flex items-center gap-2 border-[2.5px] border-line bg-white px-4 py-2 text-small shadow-[3px_3px_0_var(--hot)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none md:hidden">
@@ -1320,11 +1341,11 @@
         Menu
       </button>
       <ul id="nav-list" class="max-md:absolute max-md:top-[calc(100%+.5rem)] max-md:right-gutter max-md:hidden max-md:min-w-[12rem] max-md:flex-col max-md:items-stretch max-md:border-[3px] max-md:border-line max-md:bg-white max-md:p-2 max-md:shadow-[5px_5px_0_var(--hot)] menu-type flex items-center gap-1.5 text-[clamp(1rem,.85rem+.4vw,1.2rem)]">
-        <li><a data-nav="home" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="#home">About me</a></li>
-        <li><a data-nav="stack" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="#stack">Stack</a></li>
-        <li><a data-nav="experience" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="#experience">Experience</a></li>
-        <li><a data-nav="projects" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="#projects">Projects</a></li>
-        <li><a data-nav="contact" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="#contact">Contact</a></li>
+        <li><a data-nav="home" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="/">About me</a></li>
+        <li><a data-nav="stack" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="/stack">Stack</a></li>
+        <li><a data-nav="experience" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="/experience">Experience</a></li>
+        <li><a data-nav="projects" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="/projects">Projects</a></li>
+        <li><a data-nav="contact" class="nav-link block px-4 py-2 transition-colors hover:text-berry" href="/contact">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -1440,7 +1461,7 @@
         </li>
       </ul>
       <div class="next-wrap flex justify-end">
-        <a data-build href="#stack" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-1)"/><defs><pattern id="nx-hatch-1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Stack</strong></a>
+        <a data-build href="/stack" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-1)"/><defs><pattern id="nx-hatch-1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Stack</strong></a>
       </div>
     </section>
 
@@ -1480,7 +1501,7 @@
         <li data-build class="tech-card" tabindex="0"><span class="logo" style="--tint:#e3e0ea"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="" width="27" height="27"></span><span><b class="font-medium">GitHub</b><span class="text-small text-dusk">Version control</span></span><span class="info-dot" aria-hidden="true">i</span><span class="info" role="tooltip"><b>What is it?</b>Hosts code with Git, so every change is tracked and projects are easy to share</span></li>
       </ul>
       <div class="next-wrap flex justify-end">
-        <a data-build href="#experience" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-2)"/><defs><pattern id="nx-hatch-2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Experience</strong></a>
+        <a data-build href="/experience" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-2)"/><defs><pattern id="nx-hatch-2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Experience</strong></a>
       </div>
     </section>
 
@@ -1525,7 +1546,7 @@
         </article>
       </div>
       <div class="next-wrap flex justify-end">
-        <a data-build href="#projects" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-3)"/><defs><pattern id="nx-hatch-3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Projects</strong></a>
+        <a data-build href="/projects" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-3)"/><defs><pattern id="nx-hatch-3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Projects</strong></a>
       </div>
     </section>
 
@@ -1534,7 +1555,7 @@
       <h1 id="projects-title" tabindex="-1" data-build class="font-display text-h1 font-normal">Projects</h1>
       <div id="project-list" class="mt-stack border-t-2 border-dashed border-ink/20 pt-7"></div>
       <div class="next-wrap flex justify-end">
-        <a data-build href="#contact" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-4)"/><defs><pattern id="nx-hatch-4" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Contact</strong></a>
+        <a data-build href="/contact" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-4)"/><defs><pattern id="nx-hatch-4" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>To be continued</small><strong class="font-display" data-cut>Contact</strong></a>
       </div>
     </section>
 
@@ -1565,7 +1586,7 @@
         </div>
       </div>
       <div class="next-wrap flex justify-end">
-        <a data-build href="#home" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-5)"/><defs><pattern id="nx-hatch-5" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>Back to the start</small><strong class="font-display" data-cut>About me</strong></a>
+        <a data-build href="/" class="next-up"><svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 18 0 52 3 84 0 96 0 120 30 96 60 70 57 40 60 12 57 2 60 4 32Z" fill="#0b0812"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="#ff4f9a"/><path d="M6 9 30 6 60 9 88 6 106 30 88 54 58 51 30 54 8 52 9 30Z" fill="url(#nx-hatch-5)"/><defs><pattern id="nx-hatch-5" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="6" fill="#0b0812" fill-opacity=".18"/></pattern></defs></svg><small>Back to the start</small><strong class="font-display" data-cut>About me</strong></a>
       </div>
     </section>
   </main>
@@ -1598,6 +1619,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="/script.js"></script>
 </body>
 </html>
