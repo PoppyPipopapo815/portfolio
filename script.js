@@ -27,7 +27,7 @@ const PROJECTS = [
     linkLabel: 'Play on Roblox',
     media: {
       type: 'image',
-      src: 'https://tr.rbxcdn.com/180DAY-3b519a9b0289d5245927ad6f727790a7/768/432/Image/Png/noFilter',
+      src: '/media/my-ku-life.jpg',
       alt: 'MY KU LIFE game thumbnail',
     },
   },
@@ -37,7 +37,18 @@ const PROJECTS = [
     description: "The website for a Roblox community Discord server, a place to hang out and meet new people. The old content was lost, so I'm rebuilding it from scratch.",
     tags: ['Web design', 'Community', 'Discord'],
     badge: 'Rebuilding',
+    link: 'https://poppypipopapo815.github.io/ku-website/',
+    linkLabel: 'See the new build',
     media: { type: 'site', url: 'kupaluniversity.blog' },
+  },
+  {
+    title: 'Mochiii portfolio',
+    kind: 'Personal website',
+    description: 'This site. A Persona-inspired portfolio where a crew of cursors builds every page piece by piece, with its own sound design, page transitions and a game-style title screen. Hand-written HTML, CSS and JavaScript, deployed on Vercel.',
+    tags: ['HTML, CSS, JS', 'Tailwind CSS', 'Vercel'],
+    link: 'https://github.com/PoppyPipopapo815/portfolio',
+    linkLabel: 'See the code',
+    media: { type: 'image', src: '/media/og.png', alt: 'Mochiii in cut-out letters, the portfolio title card' },
   },
   {
     title: 'Rich & Co. perfume ad',
@@ -240,8 +251,31 @@ function initPages() {
     burst((PAGE_TITLES[name] || '').split(' |')[0], x, y, () => swap(name, focus));
   }
 
+  // Each page has its own background layout: the shards swing and flip into it while the page changes,
+  // and the doodles pop back in one by one. Same function list in every pose, so each part tweens on its own
+  const POSES = {
+    home: "scale(1, 1) rotate(0deg) translate(0%, 0%)",
+    stack: "scale(1.14, 1.14) rotate(-3deg) translate(2%, 1%)",
+    experience: "scale(-1.12, 1.12) rotate(2deg) translate(1%, -1%)",
+    projects: "scale(1.16, -1.16) rotate(-2deg) translate(-1%, 1%)",
+    contact: "scale(-1.12, -1.12) rotate(3deg) translate(0%, 1%)",
+  };
+  let pose = null;
+  function moveScene(name) {
+    const s = document.querySelector(".scene .shards");
+    const to = POSES[name] || POSES.home;
+    if (!s || to === pose) return;
+    const from = pose; pose = to; s.style.transform = to;
+    if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches || !s.animate) return;
+    s.animate([{ transform: from }, { transform: to }], { duration: 1150, easing: "cubic-bezier(.65, 0, .35, 1)" });
+    document.querySelectorAll(".scene .doodle").forEach((d, k) => d.animate(
+      [{ scale: 0, rotate: (k % 2 ? 1 : -1) * 120 + "deg", opacity: 0 }, { scale: 1.3, rotate: "0deg", opacity: 1, offset: .6 }, { scale: 1, opacity: 1 }],
+      { duration: 560, delay: 260 + k * 70, easing: "cubic-bezier(.34, 1.56, .64, 1)", fill: "backwards" }));
+  }
+
   function swap(name, focus) {
     current = name;
+    moveScene(name);
     let active = null;
     pages.forEach((p) => {
       p.hidden = p.dataset.page !== name;
@@ -405,7 +439,7 @@ function createBuilder({ autoplay }) {
     a.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   }
 
-  // Page speed: every page runs 1.5x, the Stack page faster still
+  // Page speed: every page runs 2.5x (each page builds in about 12 s or less), the Stack page faster still
   let speed = 1;
   const T = (ms) => ms / speed;
 
@@ -417,7 +451,11 @@ function createBuilder({ autoplay }) {
     const nx = -dy / dist, ny = dx / dist;
     const dur = T(duration ?? clamp(420 + dist * 0.35, 520, 1000));
     cancelAnimationFrame(a.raf);
-    return new Promise((resolve) => {
+    // a move cut short by a newer one still counts as finished, so nothing waiting on it hangs
+    if (a.settle) { const s = a.settle; a.settle = null; s(); }
+    return new Promise((done) => {
+      const resolve = () => { if (a.settle === resolve) a.settle = null; done(); };
+      a.settle = resolve;
       const t0 = performance.now();
       const frame = (now) => {
         const t = Math.min(1, (now - t0) / dur);
@@ -441,6 +479,22 @@ function createBuilder({ autoplay }) {
     r.style.transform = `translate(${x}px, ${y}px)`;
     layer.appendChild(r);
     setTimeout(() => r.remove(), 560);
+  }
+
+  // a few small stars that fly out where a design piece lands
+  function stars(x, y) {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('class', 'pop'); s.setAttribute('width', '1'); s.setAttribute('height', '1');
+    s.style.transform = `translate(${x}px, ${y}px)`;
+    const cs = ['#ff4f9a', '#7cc8ff', '#ffffff', '#ffe27a'];
+    let html = '';
+    for (let i = 0; i < 5; i++) {
+      const t = (i / 5) * Math.PI * 2 + Math.random() * .6, d = 22 + Math.random() * 18, sz = .4 + Math.random() * .35;
+      html += `<path style="--dx:${(Math.cos(t) * d).toFixed(1)}px;--dy:${(Math.sin(t) * d).toFixed(1)}px" transform="scale(${sz.toFixed(2)})" d="M0-12C1.6-1.6 1.6-1.6 12 0 1.6 1.6 1.6 1.6 0 12-1.6 1.6-1.6 1.6-12 0-1.6-1.6-1.6-1.6 0-12Z" fill="${cs[i % 4]}" stroke="#0b0812" stroke-width="2"/>`;
+    }
+    s.innerHTML = html;
+    layer.appendChild(s);
+    setTimeout(() => s.remove(), 600);
   }
 
   function press(a, down) {
@@ -651,8 +705,13 @@ function createBuilder({ autoplay }) {
     el.__layers.forEach(({ n, ps }) => (ps ? n.setAttribute(offAttr(ps), '') : n.classList.add('lay-off')));
   }
   function showLayer({ n, ps }) {
-    const kf = [{ opacity: 0, scale: .55 }, { opacity: 1, scale: 1.12, offset: .55 }, { opacity: 1, scale: 1 }];
-    const opts = { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' };
+    // flash bright, spin in, overshoot, settle (no end values for rotate, so each piece lands on its own tilt)
+    const kf = [
+      { opacity: 0, scale: .3, rotate: "-16deg", filter: "brightness(2.8)" },
+      { opacity: 1, scale: 1.2, rotate: "5deg", filter: "brightness(1.7)", offset: .48 },
+      { opacity: 1, scale: .95, rotate: "-1.5deg", filter: "brightness(1)", offset: .76 },
+      { opacity: 1, scale: 1, filter: "brightness(1)" }];
+    const opts = { duration: 470, easing: 'cubic-bezier(.23,1,.32,1)' };
     if (ps) {
       n.removeAttribute(offAttr(ps));
       try { n.animate(kf, { ...opts, pseudoElement: ps }); } catch (e) { /* older browsers: it just appears */ }
@@ -720,6 +779,8 @@ function createBuilder({ autoplay }) {
       if (g !== gen) return;
       a.el.classList.add('is-press');
       showLayer(layer);
+      ring(p.x, p.y, layer.ps ? '#ff4f9a' : '#7cc8ff', 20, 3.2);
+      stars(p.x, p.y);
       SFX.play('pop', { x: a.x - scrollX, rate: .8 + Math.random() * .25, gap: 60, vol: .8 });
       await sleep(T(85));
       a.el.classList.remove('is-press');
@@ -934,7 +995,7 @@ function createBuilder({ autoplay }) {
     enterPage(page) {
       abort();
       activePage = page;
-      speed = (Number(page.dataset.speed) || 1) * 1.5;
+      speed = (Number(page.dataset.speed) || 1) * 2.5;
       if (root.classList.contains('js-build')) siteStarted.then(() => { if (activePage === page) requestAnimationFrame(() => buildPage(page)); });
     },
   };

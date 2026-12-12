@@ -1,0 +1,45 @@
+/* Tailwind source for css/site.css. Rebuild after changing classes:
+   npx @tailwindcss/cli@4 -i tailwind.input.css -o css/site.css --minify */
+@import "tailwindcss";
+@source "./index.html";
+@source "./script.js";
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-dusk: var(--dusk);
+  --color-berry: var(--berry);
+  --color-pink: var(--pink);
+  --color-lilac: var(--lilac);
+  --color-sky: var(--sky);
+  --color-bubblegum: var(--bubblegum);
+  --color-periwinkle: var(--periwinkle);
+  --color-wire: var(--wire);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-hand: var(--font-hand);
+  --color-line: var(--line);
+  --color-hot: var(--hot);
+  --color-baby: var(--baby);
+
+  /* Fluid type scale */
+  --text-hero: clamp(3.5rem, 1rem + 9vw, 7.5rem);
+  --text-hero--line-height: .98;
+  --text-h1: clamp(2.6rem, 1.7rem + 3.6vw, 4.5rem);
+  --text-h1--line-height: 1;
+  --text-h2: clamp(1.7rem, 1.35rem + 1.5vw, 2.4rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.15rem, 1.08rem + .35vw, 1.35rem);
+  --text-h3--line-height: 1.3;
+  --text-lede: clamp(1.125rem, 1.03rem + .4vw, 1.35rem);
+  --text-lede--line-height: 1.6;
+  --text-body: clamp(1rem, .97rem + .12vw, 1.0625rem);
+  --text-body--line-height: 1.75;
+  --text-small: clamp(.875rem, .85rem + .1vw, .9375rem);
+  --text-small--line-height: 1.55;
+
+  /* Fluid spacing */
+  --spacing-gutter: clamp(1.25rem, .6rem + 3.5vw, 4rem);
+  --spacing-page: clamp(3rem, 1.8rem + 5vw, 6rem);
+  --spacing-stack: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+  --spacing-pad: clamp(1.25rem, .8rem + 2.2vw, 2.75rem);
+}
