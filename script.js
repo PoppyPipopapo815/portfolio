@@ -1444,7 +1444,7 @@ function initTitle() {
   const out = 'cubic-bezier(.23, 1, .32, 1)', spring = 'cubic-bezier(.34, 1.56, .64, 1)';
   ts.querySelector('.ts-slab').animate([{ translate: '40% 0' }, { translate: '0 0' }], { duration: 520, easing: out, fill: 'backwards' });
   ts.querySelector('.ts-slab2').animate([{ translate: '-40% 0' }, { translate: '0 0' }], { duration: 520, delay: 60, easing: out, fill: 'backwards' });
-  ts.querySelector('.ts-burst').animate([{ transform: 'scale(.2) rotate(-60deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 560, delay: 160, easing: spring, fill: 'backwards' });
+  ts.querySelector('.ts-burst').animate([{ transform: 'scaleX(.05) skewX(-20deg)', opacity: 0 }, { transform: 'scaleX(1.06) skewX(4deg)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 560, delay: 160, easing: spring, fill: 'backwards' });
   ts.querySelectorAll('.ts-logo .l').forEach((l, k) => l.animate([{ transform: 'translateY(-1.2em) rotate(-25deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 360 + k * 60, easing: spring, fill: 'backwards' }));
   ts.querySelector('.ts-sub').animate([{ transform: 'scaleX(0)', transformOrigin: '0 50%' }, { transform: 'none', transformOrigin: '0 50%' }], { duration: 320, delay: 820, easing: spring, fill: 'backwards' });
   items.forEach((b, k) => b.animate([{ transform: 'skewX(-10deg) translateX(120%)', opacity: 0 }, { transform: getComputedStyle(b).transform, opacity: 1 }], { duration: 460, delay: 900 + k * 110, easing: out, fill: 'backwards' }));

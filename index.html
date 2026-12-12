@@ -1430,6 +1430,41 @@
       .tech-card:hover { rotate: 0deg; translate: 0 -6px;
         filter: drop-shadow(3px 0 0 var(--line)) drop-shadow(-3px 0 0 var(--line)) drop-shadow(0 3px 0 var(--line)) drop-shadow(0 -3px 0 var(--line)) drop-shadow(11px 14px 0 var(--shade-alt, var(--hot))); }
     }
+  
+    /* Title screen: logo centered in its column on a cut black panel; bigger Continue / Exit */
+    @media (min-width: 768px) { .title-screen { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+    .ts-left { justify-items: center; justify-self: center; text-align: center; padding: clamp(1.5rem, 4vw, 3.25rem) clamp(.75rem, 1.5vw, 1.5rem); }
+    .ts-left .ts-logo { font-size: clamp(3.2rem, 1.2rem + 7vw, 9rem); }
+    .ts-left .ts-logo { margin-left: 0; rotate: -6deg; }
+    .ts-left .ts-sub { margin-left: 0; }
+    .ts-left .ts-burst { position: absolute; left: 50%; top: 50%; z-index: -1; width: 118%; height: 104%; translate: -50% -50%; rotate: -4deg; filter: drop-shadow(10px 12px 0 var(--line)); animation: tb-sway 6s ease-in-out infinite alternate; }
+    .ts-left .ts-burst .tb-slash { animation: tb-slide 3.2s cubic-bezier(.65, 0, .35, 1) infinite alternate; }
+    @keyframes tb-sway { from { rotate: -4deg; scale: 1; } to { rotate: -2deg; scale: 1.025; } }
+    @keyframes tb-slide { from { translate: -6px 0; } to { translate: 6px 0; } }
+    .ts-left .ts-tape { left: 50%; top: -.6rem; }
+    .ts-item { font-size: clamp(3rem, 1.8rem + 4.4vw, 6.4rem); padding: .12em .6em .06em; }
+    .ts-item[aria-current="true"] { scale: 1.04; }
+    @media (prefers-reduced-motion: reduce) { .ts-left .ts-burst, .ts-left .ts-burst .tb-slash { animation: none; } }
+    @media (max-width: 767.98px) { .ts-left { padding: 1.25rem 1.5rem; } .ts-item { font-size: clamp(2.8rem, 1.6rem + 6vw, 4rem); } }
+
+    /* Page change: pink and blue rays that spin, with speed lines sliding across */
+    .wipe i:nth-child(1) { background: var(--baby); }
+    .wipe i:nth-child(2) { background: #fff; }
+    .wipe i:nth-child(3) { background: var(--hot); overflow: hidden; }
+    .wipe i:nth-child(3)::before {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 220vmax; aspect-ratio: 1; translate: -50% -50%;
+      background: repeating-conic-gradient(from 0deg, #ff86bd 0 8deg, var(--hot) 8deg 16deg, #ffd1e6 16deg 18deg, var(--hot) 18deg 26deg);
+      animation: wipe-spin 3.5s linear infinite;
+    }
+    .wipe i:nth-child(3)::after {
+      content: ""; position: absolute; inset: -20%;
+      background: radial-gradient(circle at 50% 50%, transparent 0 22%, rgb(124 200 255 / .55) 22% 23.2%, transparent 23.2% 34%, rgb(255 255 255 / .5) 34% 34.8%, transparent 34.8%),
+        repeating-linear-gradient(-62deg, rgb(255 255 255 / .22) 0 3px, transparent 3px 30px);
+      animation: wipe-lines .9s linear infinite;
+    }
+    .wipe b { position: relative; z-index: 1; }
+    @keyframes wipe-spin { to { rotate: 360deg; } }
+    @keyframes wipe-lines { to { translate: 34px 0; } }
   </style>
 
 </head>
@@ -1438,7 +1473,6 @@
     <div class="ts-rays" aria-hidden="true"></div>
     <div class="ts-slab" aria-hidden="true"></div>
     <div class="ts-slab2" aria-hidden="true"></div>
-    <svg class="ts-burst" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M0-96 17-46 64-74 47-25 96-14 52 9 82 52 33 43 30 94 0 56-30 94-33 43-82 52-52 9-96-14-47-25-64-74-17-46Z" fill="#fff" stroke="#0b0812" stroke-width="5" stroke-linejoin="round"/></svg>
 
     <svg class="ts-shards" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <polygon points="100,46 100,100 58,100 74,74" fill="#ff4f9a"/>
@@ -1466,6 +1500,12 @@
     <svg class="ts-heart" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35C8 26 3 19 3 13 3 8 7 4 12 4c3.6 0 6.3 2 8 4.8C21.7 6 24.4 4 28 4c5 0 9 4 9 9 0 6-5 13-17 22Z" fill="#fff" stroke="#0b0812" stroke-width="2.6" stroke-linejoin="round"/></svg>
     <svg class="ts-bolt" viewBox="0 0 30 44" aria-hidden="true"><path d="M18 2 3 25h10l-3 17 17-25H16Z" fill="#ffe066" stroke="#0b0812" stroke-width="2.6" stroke-linejoin="round"/></svg>
     <div class="ts-left">
+      <svg class="ts-burst" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true">
+        <polygon class="tb-blue" points="14,22 196,4 190,104 176,118 6,110" fill="#7cc8ff" stroke="#0b0812" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+        <polygon class="tb-main" points="4,14 184,0 198,86 184,112 10,102" fill="#0b0812" stroke="#fff" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+        <polygon class="tb-slash" points="120,0 150,0 92,120 62,120" fill="#ff4f9a" opacity=".9"/>
+        <polygon class="tb-chip" points="150,90 196,84 192,110 146,116" fill="#fff" stroke="#0b0812" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      </svg>
       <i class="ts-tape" aria-hidden="true"></i>
       <h2 id="ts-logo" class="ts-logo font-display" data-cut>Mochiii</h2>
       <p class="ts-sub">Digital design portfolio</p>
