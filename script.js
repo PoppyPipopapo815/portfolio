@@ -189,7 +189,8 @@ function burst(label, x, y, onCovered) {
     word.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }], { duration: 900, delay: 300, easing: io, fill: 'forwards' });
     Promise.all(opens.map((o) => o.finished)).then(() => new Promise((res) => setTimeout(res, 260 + letters.length * 40))).then(() => {
       onCovered();
-      SFX.play('sweep', { rate: .85 });
+      SFX.play('impact', { rate: .9, vary: .03 });
+      SFX.play('sweep', { rate: .85, delay: .05 });
       document.querySelector('main').animate([{ opacity: 0, transform: 'scale(.97) translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 180, easing: out, fill: 'backwards' });
       // 4. Letters drop away and the rings close into the center of the screen
       letters.forEach((l, k) => l.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(1.2em) rotate(' + (k % 2 ? 25 : -25) + 'deg) scale(.4)', opacity: 0 }],
@@ -340,6 +341,7 @@ function typeIn(el) {
   const tick = () => {
     if (!typers.has(t)) return;
     const n = Math.min(chars.length, Math.floor((performance.now() - start) / per) + 1);
+    if (n > shown && chars[n - 1].textContent.trim()) SFX.play('type', { gap: 70, vary: .12, rate: .95 });
     for (; shown < n; shown++) chars[shown].classList.add('on');
     if (shown >= chars.length) { setTimeout(() => t.finish(), 40); return; }
     setTimeout(tick, 16);
@@ -372,7 +374,7 @@ function createBuilder({ autoplay }) {
   });
 
   hudDots.innerHTML = AGENTS.slice(0, 5).map((a) =>
-    `<span class="size-4 rounded-full border-2 border-white" style="background:${a.color}"></span>`).join('');
+    `<svg class="hud-star" viewBox="-12 -12 24 24" style="--c:${a.color}"><path d="M0-11 3.2-3.6 11-3.4 4.8 1.6 7 9.4 0 4.9-7 9.4-4.8 1.6-11-3.4-3.2-3.6Z"/></svg>`).join('');
   hud.hidden = false;
 
   let gen = 0;          // bumps on page change or replay, cancelling work in flight
@@ -389,6 +391,7 @@ function createBuilder({ autoplay }) {
 
   function setStatus() {
     hudText.textContent = busy ? "Building this page" : "All built";
+    hud.toggleAttribute("data-busy", !!busy);
   }
 
   function setPos(a, x, y) {
@@ -1038,7 +1041,7 @@ function initExtras() {
    with a small random change in pitch so repeats don't sound copied. Off until the visitor's
    first click or key press (browsers require it); the choice to mute is remembered. */
 const SFX = (() => {
-  const LEVEL = { hover: .35, tap: .5, select: .55, confirm: .75, rise: .3, whoosh: .45, sweep: .35, slam: .55, deal: .4,
+  const LEVEL = { hover: .35, tap: .5, select: .55, confirm: .8, rise: .3, whoosh: .6, sweep: .35, slam: .8, deal: .4, impact: 1, type: .16,
     flick: .3, scribble: .14, tape: .32, pop: .45, open: .4, close: .6, toggle: .45, sting: .5 };
   const buffers = {};
   const last = {};

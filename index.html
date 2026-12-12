@@ -218,7 +218,7 @@
       box-shadow: 5px 5px 0 var(--line), 9px 9px 0 var(--baby);
       font-size: clamp(1.05rem, .98rem + .3vw, 1.2rem); line-height: 1.45; color: var(--ink);
     }
-    .page-sub span { display: block; margin-top: .25rem; font-size: .85em; color: var(--hot); }
+    .page-sub > span:not(.tw) { display: block; margin-top: .25rem; font-size: .85em; color: var(--hot); }
     .page-sub::before {
       content: ""; position: absolute; left: 1.6rem; top: -11px; width: 18px; height: 18px;
       background: #fff; border-left: 3px solid var(--line); border-top: 3px solid var(--line); rotate: 45deg;
@@ -1129,9 +1129,9 @@
     .tech-card:nth-child(3n+2) .logo { clip-path: polygon(5% 0, 100% 4%, 100% 88%, 60% 100%, 0 96%); --slash-a: 235deg; --slash: var(--baby); }
     .tech-card:nth-child(3n)   .logo { clip-path: polygon(0 0, 100% 6%, 94% 60%, 100% 100%, 0 92%); --slash-a: 300deg; }
     /* Same text placement on every card: name label bottom-left, description under it, clear of the corner stripe */
-    .tech-card > span:not(.logo, .info) { align-self: stretch; align-items: flex-start !important; text-align: left; padding: 0 2.6rem 0 .35rem; }
-    .tech-card > span:not(.logo, .info) > b { rotate: -2deg; margin-left: -.9rem; margin-right: -2.2rem; max-width: none; }
-    .tech-card > span:not(.logo, .info) > .text-small { margin-top: .6rem; }
+    .tech-card > span:not(.logo, .info, .info-dot) { align-self: stretch; align-items: flex-start !important; text-align: left; padding: 0 2.6rem 0 .35rem; }
+    .tech-card > span:not(.logo, .info, .info-dot) > b { rotate: -2deg; margin-left: -.9rem; margin-right: -2.2rem; max-width: none; }
+    .tech-card > span:not(.logo, .info, .info-dot) > .text-small { margin-top: .6rem; }
     .tech-card > .info { text-align: center; }
 
     /* Project screenshot: an uneven cut with a pink and black shard behind it */
@@ -1209,8 +1209,78 @@
     body > header::before { bottom: -12px; background: var(--line); clip-path: polygon(0 0, 100% 0, 100% 82%, 72% 100%, 38% 86%, 0 96%); }
     body > header::after { bottom: -4px; background: #fff7fb; clip-path: polygon(0 0, 100% 0, 100% 76%, 72% 92%, 38% 80%, 0 88%); box-shadow: inset 0 -6px 0 var(--hot); }
     /* Text the cursors type in, letter by letter */
+    .tw, .tw-c { display: inline !important; }
     .tw-c { opacity: 0; }
     .tw-c.on { opacity: 1; }
+
+    /* Pages fill the space above the footer; the "next page" arrow sits in its bottom corner */
+    body > main#content { display: flex; flex-direction: column; }
+    main#content > .page:not([hidden]) { flex: 1 0 auto; position: relative; padding-bottom: clamp(9rem, 7rem + 6vw, 12rem); }
+    main#content > .page > .next-wrap { position: absolute; bottom: 1.25rem; right: calc(50% - 50vw + clamp(1rem, 3vw, 2.5rem)); margin: 0; }
+
+    /* Status pill: a slanted black tag, stars for the crew, pink Replay */
+    #hud { position: relative; isolation: isolate; color: #fff; background: none; border: 0; box-shadow: none; filter: drop-shadow(4px 4px 0 var(--hot)); }
+    #hud::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--line); clip-path: polygon(3% 0, 100% 6%, 97% 100%, 0 92%); }
+    #hud-dots { gap: .1rem; margin: 0; }
+    #hud-dots > * + * { margin-left: -.35rem; }
+    .hud-star { width: 1.2rem; height: 1.2rem; fill: var(--c); stroke: #fff; stroke-width: 1.6; }
+    #hud .is-working .hud-star, #hud[data-busy] .hud-star { animation: hud-hop .6s var(--pop) infinite alternate; }
+    #hud-dots .hud-star:nth-child(2) { animation-delay: .1s; } #hud-dots .hud-star:nth-child(3) { animation-delay: .2s; }
+    #hud-dots .hud-star:nth-child(4) { animation-delay: .3s; } #hud-dots .hud-star:nth-child(5) { animation-delay: .4s; }
+    @keyframes hud-hop { to { translate: 0 -3px; rotate: 20deg; } }
+    #hud-text { color: #fff; letter-spacing: .04em; }
+    #hud .snd { width: 2.1rem; height: 2.1rem; border-width: 2px; box-shadow: 2px 2px 0 var(--baby); rotate: -4deg; }
+    #hud-replay { padding: .4rem .9rem .35rem; background: var(--hot); color: #fff; border: 2px solid #fff; rotate: 3deg; clip-path: polygon(4% 0, 100% 8%, 96% 100%, 0 90%); transition: background-color .15s, rotate .2s var(--pop); }
+    @media (hover: hover) and (pointer: fine) { #hud-replay:hover { background: var(--baby); color: var(--line); rotate: -2deg; } }
+    #hud-replay:active { scale: .95; }
+
+    /* Menu: the current page sits on a jagged black slab with a pink slash; hovering wipes a pink slash in */
+    .nav-link[aria-current="page"] { color: #fff; }
+    .nav-link[aria-current="page"]::before {
+      inset: -.1rem -.25rem; background: var(--line); border: 0; box-shadow: none; rotate: -3deg;
+      clip-path: polygon(2% 8%, 100% 0, 97% 86%, 100% 100%, 0 96%, 4% 52%);
+      filter: drop-shadow(3px 3px 0 var(--hot));
+      animation: nav-slab .45s var(--pop);
+    }
+    .nav-link[aria-current="page"]::after {
+      content: ""; position: absolute; z-index: -1; left: -.6rem; right: -.6rem; top: 50%; height: .5rem; translate: 0 .5rem;
+      background: var(--hot); rotate: -8deg; clip-path: polygon(0 40%, 100% 0, 100% 60%, 0 100%);
+      animation: nav-slash .5s .08s var(--pop) backwards;
+    }
+    @keyframes nav-slab { from { scale: .4 1; rotate: 8deg; opacity: 0; } }
+    @keyframes nav-slash { from { scale: 0 1; } }
+    .nav-link:not([aria-current="page"])::after {
+      left: .4rem; right: .4rem; bottom: .2rem; height: .55rem; border-radius: 0;
+      clip-path: polygon(0 45%, 100% 0, 98% 55%, 2% 100%); rotate: -4deg;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover { color: var(--line); }
+      .nav-link:not([aria-current="page"]):hover { animation: nav-jolt .3s var(--pop); }
+    }
+    @keyframes nav-jolt { 30% { translate: 0 -3px; rotate: -3deg; } }
+    ::selection { background: var(--hot); color: #fff; }
+
+    /* Flashier touches */
+    @media (hover: hover) and (pointer: fine) {
+      /* Cut-out title letters jump one by one on hover */
+      .cut:hover .l { animation: letter-jump .45s var(--pop); animation-delay: calc(var(--i, 0) * 35ms); }
+      /* Buttons and tags: a light streak runs across on hover */
+      :is(.btn, .hob-more, .next-up) { overflow: hidden; }
+      :is(.btn, .hob-more)::before { content: ""; position: absolute; inset: -20% auto -20% -60%; width: 40%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / .75), transparent); rotate: 12deg; pointer-events: none; }
+      :is(.btn, .hob-more):hover::before { animation: streak .55s ease-out; }
+    }
+    .btn, .hob-more { position: relative; }
+    @keyframes letter-jump { 40% { translate: 0 -.18em; rotate: calc(var(--r, 0deg) * -2); } }
+    @keyframes streak { to { left: 130%; } }
+    @media (prefers-reduced-motion: no-preference) {
+      /* The next-page arrow throws out a ring now and then */
+      .next-up::after { content: ""; position: absolute; inset: -6px; z-index: -2; border: 3px solid var(--hot); clip-path: polygon(0 4%, 88% 0, 100% 50%, 88% 100%, 0 96%); animation: arrow-ring 2.6s var(--snap) infinite; pointer-events: none; }
+      /* Hearts, stars and bolts in the background pulse */
+      .doodle { animation: doodle-pulse 3.2s ease-in-out infinite; }
+      .doodle:nth-child(2n) { animation-delay: -1.1s; } .doodle:nth-child(3n) { animation-delay: -2.1s; }
+    }
+    @keyframes arrow-ring { 0%, 55% { scale: 1; opacity: 0; } 60% { opacity: 1; } 100% { scale: 1.25 1.6; opacity: 0; } }
+    @keyframes doodle-pulse { 50% { scale: 1.12; } }
   </style>
 
   <style type="text/tailwindcss">
@@ -1609,11 +1679,11 @@
   <footer class="site-foot">
     <div class="foot-paper">
       <p class="foot-sign"><span class="foot-by">Created by</span> <span class="foot-logo font-display" data-cut>Mochiii</span></p>
-      <div id="hud" hidden class="menu-type inline-flex items-center gap-2.5 border-[2.5px] border-line bg-white py-1 pr-1 pl-2.5 text-[.85rem] shadow-[4px_4px_0_var(--line)]">
+      <div id="hud" hidden class="menu-type inline-flex items-center gap-3 py-1.5 pr-2 pl-4 text-[.85rem]">
         <span id="hud-dots" class="flex -space-x-1.5" aria-hidden="true"></span>
-        <span id="hud-text" class="whitespace-nowrap text-dusk" aria-live="polite"></span>
+        <span id="hud-text" class="whitespace-nowrap" aria-live="polite"></span>
         <button type="button" class="snd" aria-pressed="true" aria-label="Sound"><svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#ff4f9a" stroke="#0b0812" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9c1 .8 1.5 1.8 1.5 3s-.5 2.2-1.5 3M18 6.5c1.8 1.4 2.8 3.3 2.8 5.5s-1 4.1-2.8 5.5" fill="none" stroke="#0b0812" stroke-width="2" stroke-linecap="round"/></svg><svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#7cc8ff" stroke="#0b0812" stroke-width="2" stroke-linejoin="round"/><path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="#0b0812" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-        <button id="hud-replay" type="button" class="menu-type border-2 border-line bg-hot px-3.5 py-1 text-line transition-colors hover:bg-baby">Replay</button>
+        <button id="hud-replay" type="button" class="menu-type">Replay</button>
       </div>
     </div>
   </footer>
