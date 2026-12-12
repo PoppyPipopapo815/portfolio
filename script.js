@@ -788,6 +788,18 @@ const HOBBY_STORIES = {
   eat: "Eating is how I unwind. Rough day? Food fixes it.",
 };
 
+const HOBBY_FACTS = {
+  pc: [['Watching', 'Linus Tech Tips, JayzTwoCents, ToastyBros, ZTT, Greg Salazar'], ['Into', 'New parts, dream builds, cleaning old PCs'], ['Fixes', "PCs that won't boot"]],
+  kits: [['First thought', 'Way too much cutting'], ['Now', 'Relaxing, and hard to stop'], ['Best part', 'Seeing the finished figure stand up']],
+  toku: [['Since', 'Childhood'], ['Big three', 'Kamen Rider, Ultraman, Super Sentai'], ['Collects', 'Merch and toys']],
+  music: [['Picks songs by', 'The melody, not the lyrics'], ['Most played', 'Toku theme songs'], ['Rule', 'If it sounds right, it stays']],
+  gaming: [['Playing', 'GTA V, Roblox, Minecraft, Valorant, Split Fiction, A Way Out'], ['With', 'Friends on Discord, late at night'], ['Hot take', 'GTA VI for game of the year']],
+  pastel: [['Colors', 'Pastel pink and pastel blue'], ['Why', 'Light and easy on the eyes'], ['Probably because of', 'Cinnamoroll and My Melody']],
+  sanrio: [['Favorites', 'Cinnamoroll and My Melody'], ['Why', 'They are just really cute'], ['Also why', 'My whole pastel pink and blue thing']],
+  sleep: [['Type', 'Night owl'], ['Schedule', 'Awake at night, asleep in the morning'], ['Record', '12 hours, still tired']],
+  eat: [['Role', 'Stress reliever'], ['When', 'After a rough day'], ['Works', 'Every time']],
+};
+
 // Click a hobby card: its detail card grows out of it, then shrinks back on close
 function initHobbies() {
   const dlg = document.getElementById('hob-dialog');
@@ -819,6 +831,8 @@ function initHobbies() {
     const txt = dlg.querySelector('.hob-d-text');
     txt.textContent = HOBBY_STORIES[b.dataset.hobby] || '';
     splitWords(txt);
+    const facts = dlg.querySelector('.hob-d-facts');
+    facts.innerHTML = (HOBBY_FACTS[b.dataset.hobby] || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     dlg.showModal();
     SFX.play('open', { rate: .95 });
     SFX.play('pop', { delay: .75, rate: .9 });
@@ -843,7 +857,8 @@ function initHobbies() {
     const bub = dlg.querySelector('.hob-d-text');
     step(bub, [{ transform: 'scale(.6)', transformOrigin: '0 1.6rem', opacity: 0 }, { transform: 'none', transformOrigin: '0 1.6rem', opacity: 1 }], after, 380);
     bub.querySelectorAll('.w').forEach((w, k) => step(w, [{ transform: 'translateY(.4em)', opacity: 0 }, { transform: 'none', opacity: 1 }], after + 160 + k * 10, 260, out));
-    // 6. last, the close button
+    facts.querySelectorAll('div').forEach((f, k) => step(f, [{ transform: 'translateX(-30px)', opacity: 0 }, { transform: 'none', opacity: 1 }], after + 420 + k * 90, 320, out));
+    // 6. last, the back button
     step(dlg.querySelector('.hob-d-close'), [{ transform: 'scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], after + 260, 320);
   });
   const close = () => {
