@@ -1447,24 +1447,16 @@
     @media (prefers-reduced-motion: reduce) { .ts-left .ts-burst, .ts-left .ts-burst .tb-slash { animation: none; } }
     @media (max-width: 767.98px) { .ts-left { padding: 1.25rem 1.5rem; } .ts-item { font-size: clamp(2.8rem, 1.6rem + 6vw, 4rem); } }
 
-    /* Page change: pink and blue rays that spin, with speed lines sliding across */
+    /* Page change: calm, still panels in pink and blue (no spinning) */
     .wipe i:nth-child(1) { background: var(--baby); }
     .wipe i:nth-child(2) { background: #fff; }
     .wipe i:nth-child(3) { background: var(--hot); overflow: hidden; }
     .wipe i:nth-child(3)::before {
-      content: ""; position: absolute; left: 50%; top: 50%; width: 220vmax; aspect-ratio: 1; translate: -50% -50%;
-      background: repeating-conic-gradient(from 0deg, #ff86bd 0 8deg, var(--hot) 8deg 16deg, #ffd1e6 16deg 18deg, var(--hot) 18deg 26deg);
-      animation: wipe-spin 3.5s linear infinite;
-    }
-    .wipe i:nth-child(3)::after {
-      content: ""; position: absolute; inset: -20%;
-      background: radial-gradient(circle at 50% 50%, transparent 0 22%, rgb(124 200 255 / .55) 22% 23.2%, transparent 23.2% 34%, rgb(255 255 255 / .5) 34% 34.8%, transparent 34.8%),
-        repeating-linear-gradient(-62deg, rgb(255 255 255 / .22) 0 3px, transparent 3px 30px);
-      animation: wipe-lines .9s linear infinite;
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(-62deg, transparent 0 58%, rgb(255 255 255 / .14) 58% 72%, transparent 72%),
+        linear-gradient(-62deg, transparent 0 22%, rgb(124 200 255 / .28) 22% 30%, transparent 30%);
     }
     .wipe b { position: relative; z-index: 1; }
-    @keyframes wipe-spin { to { rotate: 360deg; } }
-    @keyframes wipe-lines { to { translate: 34px 0; } }
   </style>
 
 </head>
