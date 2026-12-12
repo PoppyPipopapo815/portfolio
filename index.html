@@ -1310,8 +1310,7 @@
     .coat-row.rtl::after { opacity: 1; right: calc(var(--x) - 2px); rotate: -8deg; }
     .coat-row.done { visibility: hidden; }
     .coat.is-painted { opacity: 0; outline-color: transparent; }
-    .js-build [data-build].is-fresh { animation: fresh .42s var(--pop); }
-    @keyframes fresh { 35% { scale: 1.035; filter: brightness(1.12) saturate(1.2); } }
+    .js-build [data-build].is-built.was-painted { animation: none; }
   </style>
 
   <style type="text/tailwindcss">

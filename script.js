@@ -666,9 +666,9 @@ function createBuilder({ autoplay }) {
     }
     if (g !== gen) return;
     c.classList.add('is-painted');
-    el.classList.add('is-fresh');
+    if (el.animate) el.animate([{ scale: 1, filter: 'none' }, { scale: 1.035, filter: 'brightness(1.12) saturate(1.2)', offset: .35 }, { scale: 1, filter: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.56,.64,1)' });
     SFX.play('pop', { x: a.x - scrollX, rate: .8, gap: 120 });
-    setTimeout(() => { c.remove(); el.classList.remove('is-fresh'); }, 420);
+    setTimeout(() => c.remove(), 420);
   }
   const MAX_HELPERS = 8;
 
@@ -751,7 +751,7 @@ function createBuilder({ autoplay }) {
       if (await drag(a, b, g)) {
         if (el.matches(PAINT)) {
           coat(el);
-          el.classList.add('is-built');
+          el.classList.add('was-painted', 'is-built');
           await paint(el, a, g);
           if (g !== gen) return;
         } else el.classList.add('is-built');
@@ -1234,10 +1234,10 @@ function initTitle() {
     if (!first.dataset.unit) first.dataset.unit = first.textContent.trim();
     spans.forEach((s, i) => { if (i) s.remove(); });
     first.textContent = first.dataset.unit;
-    while (first.offsetWidth && first.offsetWidth < band.offsetWidth * 1.1) first.textContent += " " + first.dataset.unit;
+    while (first.offsetWidth && first.offsetWidth < band.offsetWidth * 1.3) first.textContent += " " + first.dataset.unit;
     band.appendChild(first.cloneNode(true));
   });
-  if (ts) { fillBands(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fillBands, 200); }); }
+  if (ts) { fillBands(); if (document.fonts) document.fonts.ready.then(fillBands); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fillBands, 200); }); }
   const skip = !root.classList.contains('has-title');
   if (!ts || skip) { if (ts) ts.remove(); startSite(); return; }
   ts.hidden = false;
