@@ -103,7 +103,7 @@ function renderProjects() {
         <video class="block aspect-[9/16] h-[clamp(22rem,62vh,34rem)] max-w-full rounded-[6px]" src="${esc(m.src)}" controls playsinline preload="metadata" data-poster-at="${m.posterAt || 0}"></video>
       </div>`;
     }
-    return `<div class="overflow-hidden rounded-[4px] border-[2.5px] border-line bg-line">
+    return `<div class="p-shot">
       <img class="block aspect-video w-full object-cover" src="${esc(m.src)}" alt="${esc(m.alt || '')}" width="768" height="432" loading="lazy" referrerpolicy="no-referrer">
     </div>`;
   };
@@ -116,8 +116,8 @@ function renderProjects() {
         ${media(p.media)}
         ${p.badge ? `<span class="burst absolute -top-6 -right-5 z-10" data-burst="${esc(p.badge)}" data-color="${i % 2 ? '#7cc8ff' : '#ff4f9a'}" style="--size:5.5rem;--r:${i % 2 ? -10 : 12}deg"></span>` : ''}
       </div>
-      <h2 class="mt-5 menu-type text-[clamp(1.35rem,1.2rem+.6vw,1.65rem)] leading-tight">${esc(p.title)}</h2>
-      ${p.kind ? `<p class="mt-1 text-small font-semibold text-berry">${esc(p.kind)}</p>` : ''}
+      <h2 class="p-title">${esc(p.title)}</h2>
+      ${p.kind ? `<p class="p-kind">${esc(p.kind)}</p>` : ''}
       <p class="mt-3 text-dusk">${esc(p.description || '')}</p>
       ${p.tags && p.tags.length ? `<ul class="mt-5 flex flex-wrap gap-2.5">${p.tags.map((t, k) =>
         `<li class="tag" style="--tint:${tints[(i + k) % tints.length]};--r:${k % 2 ? 1.5 : -1.5}deg">${esc(t)}</li>`).join('')}</ul>` : ''}
@@ -384,7 +384,7 @@ function createBuilder({ autoplay }) {
   }
   const slot = (a, h) => ({ x: h.x + (a.i % 7) * 0.8, y: h.y - a.i * 0.6 });
   // Where a cursor waits for its turn: a loose huddle around the middle of the screen
-  const huddle = (a) => { const h = homePoint(), t = a.i * 2.4, r = 30 + (a.i % 3) * 16; return { x: h.x + Math.cos(t) * r, y: h.y + Math.sin(t) * r * 0.7 }; };
+  const huddle = () => homePoint();
 
   async function wake() {
     if (!resting) return;
@@ -598,14 +598,11 @@ function createBuilder({ autoplay }) {
   // While a cursor waits for its turn it circles its spot and taps, warming up
   async function fidget(a, b, flag, g, k) {
     const { x: cx, y: cy } = huddle(a);
+    // Wait on the stack in the middle, still, until it is this cursor's turn
     await tween(a, cx, cy);
-    let i = k * 2;
-    while (flag.on && g === gen) {
-      const t = ((i++ % 6) / 6) * Math.PI * 2;
-      await tween(a, cx + Math.cos(t) * 16, cy + Math.sin(t) * 11, { duration: T(240), bend: 0.6 });
-      if (!flag.on || g !== gen) break;
-      if (i % 3 === 0) { press(a, true); await sleep(80); press(a, false); }
-    }
+    a.el.classList.add("is-wait");
+    while (flag.on && g === gen) await sleep(60);
+    a.el.classList.remove("is-wait");
   }
 
   async function buildEl(el, g) {
