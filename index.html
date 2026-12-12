@@ -208,7 +208,7 @@
       :is(.note, .tech-card) { rotate: calc(var(--r, 0deg) * .5); }
     }
     @media (hover: hover) and (pointer: fine) {
-      .note:hover, .tech-card:hover { rotate: 0deg; translate: -3px -3px; box-shadow: 10px 10px 0 var(--line), 17px 17px 0 var(--shade, var(--hot)); }
+      .note:hover, .tech-card:hover { rotate: 0deg; translate: -3px -3px; box-shadow: 10px 10px 0 var(--line), 17px 17px 0 var(--shade-alt, var(--hot)); }
     }
 
     .page-sub {
@@ -364,7 +364,7 @@
 
     .tech-card:nth-child(even) .logo { rotate: 4deg; }
     @media (hover: hover) and (pointer: fine) {
-      li.note:hover > svg, .tech-card:hover .logo { rotate: 0deg; scale: 1.12; animation: wobble .5s var(--snap); }
+      li.note:hover > svg { rotate: 0deg; scale: 1.12; animation: wobble .5s var(--snap); }
       .tag { transition: rotate .2s var(--pop), scale .2s var(--pop); }
       .tag:hover { rotate: 0deg; scale: 1.08; }
     }
@@ -1196,7 +1196,7 @@
     @media (hover: hover) and (pointer: fine) {
       .note-lg:hover, .caption:hover, #project-list > article.note:hover, li.note.hobby:hover {
         box-shadow: none !important; rotate: 0deg; translate: 0 -6px;
-        filter: drop-shadow(3px 0 0 var(--line)) drop-shadow(-3px 0 0 var(--line)) drop-shadow(0 3px 0 var(--line)) drop-shadow(0 -3px 0 var(--line)) drop-shadow(12px 16px 0 var(--hot));
+        filter: drop-shadow(3px 0 0 var(--line)) drop-shadow(-3px 0 0 var(--line)) drop-shadow(0 3px 0 var(--line)) drop-shadow(0 -3px 0 var(--line)) drop-shadow(12px 16px 0 var(--shade-alt, var(--hot)));
       }
     }
     /* Project cards: cuts kept away from the tags and button, more room at the bottom */
@@ -1335,7 +1335,7 @@
       background: #fff7fb; border: 0; rotate: 0deg; clip-path: polygon(0 0, 100% 0, 25% 100%);
     }
     .tech-card > .info b {
-      position: absolute; top: -.95rem; left: -.55rem; margin: 0; padding: .4rem .7rem .32rem;
+      position: absolute; top: -.95rem; left: .5rem; margin: 0; padding: .4rem .7rem .32rem;
       background: var(--line); color: #fff; font-size: 1rem; letter-spacing: .07em; rotate: -4deg;
       box-shadow: 3px 3px 0 var(--hot);
     }
@@ -1373,6 +1373,32 @@
       line-height: .9; color: #fff; -webkit-text-stroke: 5px var(--line); paint-order: stroke fill;
     }
     .burst .b2 { margin-top: .15em; font-family: var(--font-menu); font-size: calc(var(--size, 6.5rem) * .13); letter-spacing: .06em; }
+
+    /* Painting, piece by piece: design parts wait hidden until the cursor drops them in */
+    .lay-off { opacity: 0 !important; }
+    [data-offb]::before { opacity: 0 !important; }
+    [data-offa]::after { opacity: 0 !important; }
+
+    /* Hover shadow swaps to the other color */
+    :is(.note, .tech-card):nth-child(4n+1), :is(.note, .tech-card):nth-child(4n+4) { --shade-alt: var(--baby); }
+    :is(.note, .tech-card):nth-child(4n+2), :is(.note, .tech-card):nth-child(4n+3) { --shade-alt: var(--hot); }
+    .note-lg { --shade-alt: var(--hot); }
+
+    /* Read more alternates pink and blue */
+    li.hobby:nth-child(even) .hob-more { background: var(--baby); color: var(--line); }
+    li.hobby:nth-child(even) .hob-more::after { background: var(--line); }
+    @media (hover: hover) and (pointer: fine) { li.hobby:nth-child(even) .hob:hover .hob-more { background: #4fb0f5; } }
+
+    /* "What is it?" bubble: cleaner, text clear of the hatching */
+    .tech-card > .info { padding: 1.7rem 1.15rem 1.15rem; line-height: 1.5; }
+    .tech-card > .info::before {
+      background:
+        repeating-linear-gradient(135deg, transparent 0 7px, rgb(255 79 154 / .22) 7px 10px) right bottom / 3.2rem 2.4rem no-repeat,
+        linear-gradient(90deg, var(--hot) 0 .35rem, transparent .35rem),
+        linear-gradient(#fff, #fff7fb);
+      clip-path: polygon(2% 6%, 100% 0, 98% 100%, 0 95%);
+    }
+    .tech-card > .info .w { position: relative; }
   </style>
 
   <style type="text/tailwindcss">

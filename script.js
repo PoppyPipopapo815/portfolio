@@ -114,7 +114,6 @@ function renderProjects() {
     <article data-build class="note flex flex-col p-[clamp(1rem,2.5vw,1.5rem)]">
       <div class="relative">
         ${media(p.media)}
-        ${p.badge ? `<span class="burst absolute -top-9 -right-7 z-10" data-burst="${esc(p.badge)}" data-color="${i % 2 ? '#7cc8ff' : '#ff4f9a'}" style="--size:7.25rem;--r:${i % 2 ? -10 : 12}deg"></span>` : ''}
       </div>
       <h2 class="p-title">${esc(p.title)}</h2>
       ${p.kind ? `<p class="p-kind">${esc(p.kind)}</p>` : ''}
@@ -311,14 +310,15 @@ const ease = {
 // Type text in letter by letter (quick). Titles keep their own drop-in.
 const typers = new Set();
 const TYPE_SKIP = 'h1, h2, .cut, svg, script, style, .info, .sr-only, input, textarea, select, [aria-hidden="true"]';
-function typeIn(el) {
-  if (!el || el.matches(TYPE_SKIP)) return;
+function typeIn(el, { defer = false } = {}) {
+  const noop = () => {};
+  if (!el || el.matches(TYPE_SKIP)) return noop;
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
     acceptNode: (n) => (n.nodeValue.trim() && !n.parentElement.closest(TYPE_SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
   });
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
-  if (!nodes.length) return;
+  if (!nodes.length) return noop;
   const wraps = [], chars = [];
   for (const node of nodes) {
     const w = document.createElement('span');
@@ -334,7 +334,7 @@ function typeIn(el) {
     wraps.push([w, node]);
   }
   const per = Math.max(4, Math.min(16, 700 / chars.length)); // ms per letter, whole block in under a second
-  const start = performance.now();
+  let start = performance.now();
   let shown = 0;
   const t = { finish() { if (!typers.delete(t)) return; wraps.forEach(([w, n]) => { if (w.isConnected) w.replaceWith(n); }); } };
   typers.add(t);
@@ -346,13 +346,18 @@ function typeIn(el) {
     if (shown >= chars.length) { setTimeout(() => t.finish(), 40); return; }
     setTimeout(tick, 16);
   };
-  tick();
+  const go = () => { start = performance.now(); tick(); };
+  if (defer) return go;
+  go();
+  return noop;
 }
 function finishTyping() { [...typers].forEach((t) => t.finish()); }
 
 function revealEverything() {
   finishTyping();
   document.querySelectorAll('.coat').forEach((n) => n.remove());
+  document.querySelectorAll('.lay-off').forEach((n) => n.classList.remove('lay-off'));
+  document.querySelectorAll('[data-offb], [data-offa]').forEach((n) => { n.removeAttribute('data-offb'); n.removeAttribute('data-offa'); });
   root.classList.remove('js-build');
   const layer = document.getElementById('agents');
   if (layer) layer.innerHTML = '';
@@ -617,14 +622,55 @@ function createBuilder({ autoplay }) {
 
   /* ---- Cards are built in layers: the empty card first, then every piece inside it,
      each piece drawn in by its own cursor, title first ---- */
-  const PIECE = 'h1, h2, h3, b, p, li, dt, dd, svg, img, video, .site-mock, .tag, .text-small, a.btn, a.link';
+  const PIECE = 'h1, h2, h3, b, p, li, dt, dd, svg, img, video, .site-mock, .tag, .text-small, a.btn, a.link, .hob-more, strong';
 
   /* ---- Painting: a card arrives as a plain sketch, then a cursor paints its design in,
      row by row, before the rest of the crew drops in the content ---- */
   const PAINT = '.note, .tech-card, .surface, .caption, .next-up, .speech, .page-sub';
+  // The parts of a card's design (panels, slashes, shards, hatched corners, the i badge), in page order
+  const LAYER_EL = '.logo, .hob-art, .p-shot, .cap-hatch, .info-dot';
+  const TEXTISH = 'a, .btn, b, strong, h1, h2, h3, p, li, dt, dd, .hob-more, .tag, .info, .info *';
+  function designLayers(el) {
+    const out = [];
+    const shows = (n, ps) => { const cs = getComputedStyle(n, ps); return cs.content && cs.content !== 'none' && cs.display !== 'none'; };
+    for (const n of [el, ...el.querySelectorAll('*')]) {
+      if (n.closest('.coat')) continue;
+      if (n !== el && n.matches(LAYER_EL)) out.push({ n });
+      if (n !== el && n.matches(TEXTISH)) continue;
+      for (const ps of ['::before', '::after']) {
+        if (n === el && ps === '::before') continue; // the paper itself, painted by the brush
+        if (shows(n, ps)) out.push({ n, ps });
+      }
+    }
+    // panels and their slashes first, the card's own corner decoration last
+    return [...out.filter((l) => l.n !== el), ...out.filter((l) => l.n === el)];
+  }
+  const offAttr = (ps) => (ps === '::before' ? 'data-offb' : 'data-offa');
+  function hideLayers(el) {
+    el.__layers = designLayers(el);
+    el.__layers.forEach(({ n, ps }) => (ps ? n.setAttribute(offAttr(ps), '') : n.classList.add('lay-off')));
+  }
+  function showLayer({ n, ps }) {
+    const kf = [{ opacity: 0, scale: .55 }, { opacity: 1, scale: 1.12, offset: .55 }, { opacity: 1, scale: 1 }];
+    const opts = { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' };
+    if (ps) {
+      n.removeAttribute(offAttr(ps));
+      try { n.animate(kf, { ...opts, pseudoElement: ps }); } catch (e) { /* older browsers: it just appears */ }
+    } else {
+      n.classList.remove('lay-off');
+      if (n.animate) n.animate(kf, opts);
+    }
+  }
+  function layerPoint({ n, ps }) {
+    const b = box(n);
+    if (!ps) return { x: b.x + b.w * .5, y: b.y + b.h * .45 };
+    return ps === '::after' ? { x: b.x + b.w * .82, y: b.y + b.h * .8 } : { x: b.x + b.w * .22, y: b.y + b.h * .25 };
+  }
+
   function coat(el) {
     const had = el.querySelector(':scope > .coat');
     if (had) return had;
+    hideLayers(el);
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
     const c = document.createElement('i');
     c.className = 'coat';
@@ -666,9 +712,22 @@ function createBuilder({ autoplay }) {
     }
     if (g !== gen) return;
     c.classList.add('is-painted');
+    setTimeout(() => c.remove(), 320);
+    for (const layer of el.__layers || []) {
+      if (g !== gen) return;
+      const p = layerPoint(layer);
+      await tween(a, p.x, p.y, { duration: 130, easing: ease.expo, bend: .2 });
+      if (g !== gen) return;
+      a.el.classList.add('is-press');
+      showLayer(layer);
+      SFX.play('pop', { x: a.x - scrollX, rate: .8 + Math.random() * .25, gap: 60, vol: .8 });
+      await sleep(T(85));
+      a.el.classList.remove('is-press');
+    }
+    el.__layers = null;
+    if (g !== gen) return;
     if (el.animate) el.animate([{ scale: 1, filter: 'none' }, { scale: 1.035, filter: 'brightness(1.12) saturate(1.2)', offset: .35 }, { scale: 1, filter: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.56,.64,1)' });
     SFX.play('pop', { x: a.x - scrollX, rate: .8, gap: 120 });
-    setTimeout(() => c.remove(), 420);
   }
   const MAX_HELPERS = 8;
 
@@ -679,7 +738,7 @@ function createBuilder({ autoplay }) {
       return false;
     };
     // Hover-only pieces (the "What is it?" bubble, the i badge) are not drawn by a cursor
-    const hoverOnly = (n) => n.closest(".info, .info-dot");
+    const hoverOnly = (n) => n.closest(".info");
     el.querySelectorAll(PIECE).forEach((n) => { if (hoverOnly(n)) { n.dataset.part = ""; n.classList.add("is-in"); } });
     const nodes = [...el.querySelectorAll(PIECE)].filter((n) => !nested(n) && !hoverOnly(n));
     const head = nodes.find((n) => n.matches('h1, h2, h3')) || nodes.find((n) => n.matches('b, p.font-display'));
@@ -750,12 +809,16 @@ function createBuilder({ autoplay }) {
       if (g !== gen) return;
       if (await drag(a, b, g)) {
         if (el.matches(PAINT)) {
+          const type = typeIn(el, { defer: true });
           coat(el);
           el.classList.add('was-painted', 'is-built');
           await paint(el, a, g);
           if (g !== gen) return;
-        } else el.classList.add('is-built');
-        typeIn(el);
+          type();
+        } else {
+          el.classList.add('is-built');
+          typeIn(el);
+        }
       }
       release(a, g);
       return;
@@ -831,7 +894,8 @@ function createBuilder({ autoplay }) {
     agents.forEach((a) => { cancelAnimationFrame(a.raf); a.el.classList.add('is-hidden'); a.el.classList.remove('is-press', 'is-busy'); });
     layer.querySelectorAll('.frame, .ring').forEach((n) => n.remove());
     document.querySelectorAll('.coat').forEach((n) => n.remove());
-    document.querySelectorAll('.is-fresh').forEach((n) => n.classList.remove('is-fresh'));
+    document.querySelectorAll('.lay-off').forEach((n) => n.classList.remove('lay-off'));
+    document.querySelectorAll('[data-offb], [data-offa]').forEach((n) => { n.removeAttribute('data-offb'); n.removeAttribute('data-offa'); });
     document.querySelectorAll('.is-carried').forEach((el) => { el.classList.remove('is-carried'); el.style.translate = ''; });
     document.querySelectorAll('.band').forEach((band) => { band.style.clipPath = ''; });
     document.querySelectorAll('.tickers.is-unrolling').forEach((el) => el.classList.remove('is-unrolling'));
@@ -1046,8 +1110,11 @@ function initInfo() {
     const info = card?.querySelector(".info");
     if (!info) return;
     info.style.setProperty("--dx", "0px");
+    // measure the full-size bubble (it may still be scaled down mid-animation)
     const r = info.getBoundingClientRect(), vw = document.documentElement.clientWidth;
-    const dx = r.left < 16 ? 16 - r.left : r.right > vw - 16 ? vw - 16 - r.right : 0;
+    const cx = r.left + r.width / 2, half = info.offsetWidth / 2 + 14;
+    const left = cx - half, right = cx + half;
+    const dx = left < 16 ? 16 - left : right > vw - 16 ? vw - 16 - right : 0;
     info.style.setProperty("--dx", Math.round(dx) + "px");
   };
   ["pointerover", "focusin"].forEach((t) => document.addEventListener(t, (e) => place(e.target.closest?.(".tech-card"))));
