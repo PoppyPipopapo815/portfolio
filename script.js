@@ -18,6 +18,20 @@
 */
 const PROJECTS = [
   {
+    title: 'TikTok LIVE overlays',
+    kind: 'Web app for streamers',
+    description: 'A no-code kit for TikTok LIVE Studio. Streamers sign in, design a live chat overlay in an editor with presets, fonts, colors and animations, then paste one link into their stream. It works in portrait and landscape, and a small Windows helper app brings the live chat in.',
+    tags: ['Next.js', 'TypeScript', 'Postgres', 'Vercel'],
+    badge: 'New',
+    link: 'https://tiktok-overlay-olive.vercel.app/',
+    linkLabel: 'Visit the site',
+    media: {
+      type: 'image',
+      src: '/media/tiktok-overlay.jpg',
+      alt: 'TikTok LIVE overlays home page with a phone showing the chat overlay and sample messages',
+    },
+  },
+  {
     title: 'MY KU LIFE',
     kind: 'Roblox game',
     description: 'A roleplay game set on a Japanese-inspired university campus with cherry blossoms, classrooms, gardens and a gym. Players hang out with friends, explore by day and night, and rank up as students.',
@@ -34,21 +48,16 @@ const PROJECTS = [
   {
     title: 'KupalUniversity.blog',
     kind: 'Community website',
-    description: "The website for a Roblox community Discord server, a place to hang out and meet new people. The old content was lost, so I'm rebuilding it from scratch.",
+    description: 'The official site of Kupal University, a Filipino Roblox community on Discord. Rebuilt from scratch with a cinematic intro, the student council, a community handbook and a photo gallery.',
     tags: ['Web design', 'Community', 'Discord'],
-    badge: 'Rebuilding',
-    link: 'https://poppypipopapo815.github.io/ku-website/',
-    linkLabel: 'See the new build',
-    media: { type: 'site', url: 'kupaluniversity.blog' },
-  },
-  {
-    title: 'Mochiii portfolio',
-    kind: 'Personal website',
-    description: 'This site. A Persona-inspired portfolio where a crew of cursors builds every page piece by piece, with its own sound design, page transitions and a game-style title screen. Hand-written HTML, CSS and JavaScript, deployed on Vercel.',
-    tags: ['HTML, CSS, JS', 'Tailwind CSS', 'Vercel'],
-    link: 'https://github.com/PoppyPipopapo815/portfolio',
-    linkLabel: 'See the code',
-    media: { type: 'image', src: '/media/og.png', alt: 'Mochiii in cut-out letters, the portfolio title card' },
+    badge: 'Live',
+    link: 'https://kupaluniversity.blog/',
+    linkLabel: 'Visit the site',
+    media: {
+      type: 'image',
+      src: '/media/ku-site.jpg',
+      alt: 'Kupal University home page with the school seal and a photo of members in their Roblox uniforms',
+    },
   },
   {
     title: 'Rich & Co. perfume ad',
